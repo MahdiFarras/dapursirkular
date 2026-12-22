@@ -1,10 +1,82 @@
-const STORAGE_KEY = 'dapursirkular_jaga_ref_v2';
+const STORAGE_KEY = 'dapursirkular_editorial_v3';
 
-const INITIAL_STATE = {
+const ARCHITECTURE_TABS = [
+  {
+    num: '01',
+    tag: 'IOT EARLY WARNING • 5–12V DC IP67',
+    title: 'Sensor peringatan dini sebelum melampaui baku mutu',
+    desc: 'Sensor ketinggian lapisan lemak ultrasonik pada grease trap serta sensor pH dan kekeruhan (NTU) pada saluran keluar IPAL mengirim telemetri berkala. Peringatan dikirim H-2 sebelum lemak meluap atau memicu bau selokan warga.',
+    bullets: [
+      'Dipasang langsung pada grease trap eksisting tanpa membongkar bangunan dapur.',
+      'Tegangan rendah aman (5–12V DC) dengan rumah kedap air di luar ruang masak.',
+      'Mencegah sanksi penghentian operasi (kehilangan insentif Rp6 juta/hari).'
+    ],
+    metricLabel: 'AKURASI DETEKSI AMBANG LEMAK',
+    metricVal: '8,0 cm',
+    metricSub: 'Trigger otomatis tiket pengurasan terjadwal sebelum batas kritis 10–12 cm'
+  },
+  {
+    num: '02',
+    tag: 'SHARED-ROUTE FIELD OPS • PROTOKOL K3',
+    title: 'Operasi kuras & angkut rute bersama berprotokol K3',
+    desc: 'Satu armada melayani beberapa dapur SPPG dalam satu koridor kawasan (Surabaya, Sidoarjo, Gresik) di luar jam produksi makanan, sehingga biaya layanan per dapur jauh lebih rendah dibanding panggilan darurat.',
+    bullets: [
+      'Wajib 2 personel lapangan dengan APD lengkap (sarung tangan panjang, masker, sepatu anti-selip, pelindung mata).',
+      'Pengurasan grease trap, inspeksi 5 titik bak IPAL, dan angkut wadah tertutup pada hari yang sama.',
+      'Bebas risiko kontaminasi silang terhadap proses pengolahan makanan MBG.'
+    ],
+    metricLabel: 'EFISIENSI BIAYA LANGGANAN BULANAN',
+    metricVal: 'Rp2,0 Jt',
+    metricSub: 'Hanya 1/3 dari kerugian insentif 1 hari dapur disuspend (Rp6.000.000)'
+  },
+  {
+    num: '03',
+    tag: 'ORGANIC VALORIZATION • ZERO LANDFILL',
+    title: 'Penyaluran sisa pangan terpilah ke budidaya Maggot BSF',
+    desc: 'Setiap SPPG menghasilkan 20–30 kg sisa organik per hari. Wadah terpilah berstandar DapurSirkular dijemput terjadwal menuju mitra pembudidaya Black Soldier Fly (BSF) lokal untuk dikonversi menjadi pakan ternak berprotein tinggi dan pupuk kasgot.',
+    bullets: [
+      'Mengalihkan 44–66 ton sisa pangan per bulan (per 100 SPPG) dari beban TPA.',
+      'Konversi biokonversi menghasilkan ~18% biomassa maggot segar dan ~30% pupuk kasgot.',
+      'Catatan timbangan digital per dapur terekam langsung di buku besar ketertelusuran.'
+    ],
+    metricLabel: 'REDUKSI BEBAN SAMPAH ORGANIK TPA',
+    metricVal: '100%',
+    metricSub: 'Sisa pangan dapur tersalurkan pada hari yang sama ke mitra biokonversi'
+  },
+  {
+    num: '04',
+    tag: 'BIOFUEL & SAF FEEDSTOCK • OFFTAKER BERIZIN',
+    title: 'Rantai pasok jelantah & lemak menuju Biodiesel / Bioavtur',
+    desc: 'Minyak jelantah dapur dan lemak hasil kuras grease trap tidak lagi mencemari badan air atau pasar gelap, melainkan dikumpulkan oleh pengumpul berizin dengan ketertelusuran asal-usul (chain of custody) untuk bahan baku biodiesel dan bioavtur.',
+    bullets: [
+      'Potensi ~550 liter jelantah/SPPG/bulan (Rp385 juta/bulan per 100 SPPG pada acuan Rp7.000/L).',
+      'Menciptakan pendapatan bagi hasil sirkular sekaligus menurunkan beban minyak-lemak IPAL.',
+      'Manifest serah-terima digital siap diverifikasi pembeli energi bersih (ISCC).'
+    ],
+    metricLabel: 'NILAI EKONOMI JELANTAH (100 SPPG)',
+    metricVal: 'Rp385 Jt/bln',
+    metricSub: 'Berdasarkan volume 55.000 liter/bulan pada harga acuan BGN Rp7.000/liter'
+  },
+  {
+    num: '05',
+    tag: 'AUTOMATED GOVTECH COMPLIANCE • PERBGN 1/2026',
+    title: 'Dasbor kepatuhan & laporan triwulan otomatis BGN / DLH',
+    desc: 'Staf dapur tidak perlu lagi menyusun laporan lingkungan secara manual. Seluruh foto kunjungan ber-timestamp, pembacaan sensor harian, volume limbah tersalur, dan hasil uji lab efluen triwulan dikompilasi menjadi dokumen resmi siap cetak.',
+    bullets: [
+      'Mencakup evaluasi 5 parameter kunci efluen (pH, BOD, COD, TSS, Minyak & Lemak).',
+      'Antarmuka berbahasa Indonesia yang ringkas bagi kepala SPPG dan yayasan mitra.',
+      'Siap ditunjukkan sewaktu-waktu saat inspeksi Satgas MBG, Dinas Kesehatan, atau DLH.'
+    ],
+    metricLabel: 'BEBAN ADMINISTRASI STAF DAPUR',
+    metricVal: '0 Jam',
+    metricSub: 'Pelaporan kepatuhan Peraturan BGN No. 1/2026 terotomatisasi penuh'
+  }
+];
+
+const DEFAULT_DATA = {
   activeSppgId: 'SDA-03',
-  discoverFilter: 'all',
-  selectedActionType: 'Kuras Grease Trap',
-  selectedUrgency: 'Terjadwal H-2',
+  selectedTileAction: 'Kuras Grease Trap',
+  mapFocus: 'SPPG',
   kitchens: [
     {
       id: 'SDA-03',
@@ -21,10 +93,9 @@ const INITIAL_STATE = {
       bod: 28.2,
       cod: 74.5,
       tss: 27.8,
-      oilGrease: 4.6,
-      distKm: '4,2 km',
-      etaText: '~11 mnt (Luar Jam Masak)',
-      mapCoords: { x: 165, y: 250 }
+      oil: 4.6,
+      dist: '4,2 km',
+      coords: { x: 155, y: 215 }
     },
     {
       id: 'SBY-01',
@@ -35,16 +106,15 @@ const INITIAL_STATE = {
       address: 'Jl. Rungkut Madya No. 48, Gunung Anyar, Surabaya',
       portions: 3200,
       nodeId: 'DS-IOT-SBY01',
-      fatCm: 2.8,
+      fatCm: 2.4,
       ph: 7.2,
       ntu: 17,
       bod: 22.4,
       cod: 56.0,
       tss: 19.5,
-      oilGrease: 3.1,
-      distKm: '1,8 km',
-      etaText: '~6 mnt (Koridor Rungkut)',
-      mapCoords: { x: 215, y: 150 }
+      oil: 3.1,
+      dist: '1,8 km',
+      coords: { x: 215, y: 125 }
     },
     {
       id: 'GSK-02',
@@ -61,156 +131,90 @@ const INITIAL_STATE = {
       bod: 19.8,
       cod: 49.2,
       tss: 17.5,
-      oilGrease: 2.1,
-      distKm: '9,4 km',
-      etaText: '~19 mnt (Rute Gresik)',
-      mapCoords: { x: 92, y: 112 }
+      oil: 2.1,
+      dist: '9,4 km',
+      coords: { x: 80, y: 88 }
     }
   ],
-  sensorLogs: [
+  logs: [
     {
-      time: '2026-12-22 19:45:10',
+      time: '2026-12-22 21:15:08',
       nodeId: 'DS-IOT-SDA03',
       sppg: 'SPPG Sidoarjo - Waru Industri 03',
       fatCm: 8.6,
       ph: 6.4,
       ntu: 44,
       status: 'WASPADA',
-      note: 'Lewat ambang dini 8,0 cm -> Tiket kuras H-2 aktif otomatis'
+      action: 'Melewati ambang 8,0 cm -> Tiket pengurasan terjadwal H-2 aktif'
     },
     {
-      time: '2026-12-22 19:30:02',
+      time: '2026-12-22 21:00:00',
       nodeId: 'DS-IOT-SBY01',
       sppg: 'SPPG Surabaya - Rungkut Madya 01',
-      fatCm: 2.8,
+      fatCm: 2.4,
       ph: 7.2,
       ntu: 17,
       status: 'AMAN',
-      note: 'Operasi normal; efluen di bawah baku mutu'
+      action: 'Efluen terkendali di bawah baku mutu Kepmen LH 2760/2026'
     },
     {
-      time: '2026-12-21 16:10:44',
+      time: '2026-12-21 16:20:11',
       nodeId: 'DS-IOT-GSK02',
       sppg: 'SPPG Gresik - Kebomas 02',
       fatCm: 1.4,
       ph: 7.4,
       ntu: 14,
       status: 'AMAN',
-      note: 'Verifikasi pasca-pengurasan terjadwal (lemak turun dari 8,5 cm)'
+      action: 'Kalibrasi pasca-kuras rutin (lemak turun dari 8,5 cm -> 1,4 cm)'
     }
   ],
   batches: [
     {
       id: 'DS-20261221-GSK02',
-      category: 'batch',
-      icon: '&#9851;',
-      tag: 'Pakan Maggot & Biofuel',
-      meta: 'Terverifikasi Hilir',
-      title: 'Batch Sirkular SPPG Gresik Kebomas 02',
-      desc: '28,0 kg sisa pangan ke Sentra Maggot Gresik + 26,5 L jelantah ke PT Hijau Energi Biofuel.',
-      valueNum: 227500,
       sppg: 'SPPG Gresik - Kebomas 02',
-      organicKg: 28.0,
-      ucoLiter: 26.5,
-      greaseKg: 15.0,
       time: '21 Des 2026, 16:20',
+      orgKg: 28.0,
+      ucoLtr: 26.5,
       mitraOrg: 'Sentra Biokonversi Gresik Mandiri',
-      mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)'
+      mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)',
+      valRp: 227500
     },
     {
       id: 'DS-20261220-SBY01',
-      category: 'batch',
-      icon: '&#9981;',
-      tag: 'Rantai Pasok Bioavtur',
-      meta: 'ISCC Traceable',
-      title: 'Batch Jelantah & Organik SPPG Rungkut 01',
-      desc: '25,5 kg sisa pangan ke Rumah Maggot Rungkut + 22,0 L jelantah murni (@ Rp7.000/L).',
-      valueNum: 192250,
       sppg: 'SPPG Surabaya - Rungkut Madya 01',
-      organicKg: 25.5,
-      ucoLiter: 22.0,
-      greaseKg: 13.5,
       time: '20 Des 2026, 16:50',
-      mitraOrg: 'Rumah Maggot Rungkut Lestari Surabaya',
-      mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)'
+      orgKg: 25.5,
+      ucoLtr: 22.0,
+      mitraOrg: 'Rumah Maggot Rungkut Lestari',
+      mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)',
+      valRp: 192250
     },
     {
       id: 'DS-20261218-SDA03',
-      category: 'batch',
-      icon: '&#129382;',
-      tag: 'Biokonversi BSF',
-      meta: '0% ke TPA',
-      title: 'Batch Organik & Lemak SPPG Sidoarjo Waru 03',
-      desc: '29,0 kg sisa pangan terpilah menghasilkan ~5,2 kg maggot segar & 8,7 kg pupuk kasgot.',
-      valueNum: 218500,
       sppg: 'SPPG Sidoarjo - Waru Industri 03',
-      organicKg: 29.0,
-      ucoLiter: 25.0,
-      greaseKg: 14.0,
       time: '18 Des 2026, 16:15',
+      orgKg: 29.0,
+      ucoLtr: 25.0,
       mitraOrg: 'BSF Agro Sirkular Sidoarjo',
-      mitraUco: 'Koperasi Bioavtur Nusantara (ISCC)'
-    }
-  ],
-  regulasiDocs: [
-    {
-      id: 'REG-BGN-01-2026',
-      category: 'regulasi',
-      icon: '&#9878;',
-      tag: 'Wajib Maret 2026',
-      meta: 'Peraturan BGN No. 1/2026',
-      title: 'Kewajiban Sisa Pangan, Sampah & Air Limbah SPPG',
-      desc: 'Setiap SPPG wajib merawat IPAL/grease trap, menyalurkan sisa pangan, & uji efluen 3 bulan sekali. Sanksi: penghentian operasional (kehilangan Rp6 juta/hari).',
-      priceLabel: 'Proteksi Penuh',
-      ctaLabel: 'Baca Ringkasan'
-    },
-    {
-      id: 'REG-LH-2760-2026',
-      category: 'regulasi',
-      icon: '&#128167;',
-      tag: 'Baku Mutu Efluen',
-      meta: 'Kepmen LH No. 2760/2026',
-      title: 'Standar 5 Parameter Air Limbah Dapur Massal',
-      desc: 'Batas aman efluen: pH 6,0-9,0; BOD <= 30 mg/L; COD <= 100 mg/L; TSS <= 30 mg/L; Minyak & Lemak <= 5 mg/L.',
-      priceLabel: '5/5 Terpantau',
-      ctaLabel: 'Cek Parameter'
-    }
-  ],
-  chats: [
-    {
-      type: 'incoming',
-      sender: 'Sensor Node DS-IOT-SDA03',
-      meta: 'Otomatis • 14:30',
-      text: 'PERINGATAN DINI: Ketebalan lemak Grease Trap mencapai 8,6 cm (72%) & kekeruhan 44 NTU. Tiket kuras H-2 diterbitkan.'
-    },
-    {
-      type: 'incoming',
-      sender: 'Koordinator Rute #02 DapurSirkular',
-      meta: 'Terverifikasi • 14:34',
-      text: 'Notifikasi diterima. Armada Rute Sidoarjo-Waru (2 teknisi ber-APD K3) dijadwalkan besok pukul 15.30 WIB di luar jam masak.'
-    },
-    {
-      type: 'outgoing',
-      sender: 'Kepala SPPG (Anda)',
-      meta: 'Terkirim • 14:40',
-      text: 'Siap, produksi makan siang selesai pukul 14.00 WIB. Sekalian ada 24 liter jelantah & sisa sayur hari ini.'
+      mitraUco: 'Koperasi Bioavtur Nusantara (ISCC)',
+      valRp: 218500
     }
   ]
 };
 
-let state = loadAppState();
+let state = loadState();
 
-function loadAppState() {
+function loadState() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
   } catch (e) {
     console.warn(e);
   }
-  return JSON.parse(JSON.stringify(INITIAL_STATE));
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
 
-function saveAppState() {
+function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {
@@ -218,312 +222,235 @@ function saveAppState() {
   }
 }
 
-function fmtDec(n, d = 1) {
-  return Number(n).toFixed(d).replace('.', ',');
+function dec(v, d = 1) {
+  return Number(v).toFixed(d).replace('.', ',');
 }
 
-function fmtRp(n) {
-  return 'Rp' + Math.round(n).toLocaleString('id-ID');
+function rp(v) {
+  return 'Rp' + Math.round(v).toLocaleString('id-ID');
 }
 
-function getActiveKitchen() {
+function activeKitchen() {
   return state.kitchens.find((k) => k.id === state.activeSppgId) || state.kitchens[0];
 }
 
-function getRiskProfile(fatCm, ph, ntu) {
+function evaluateStatus(fatCm, ph, ntu) {
   if (fatCm >= 10.0 || ph < 6.0 || ph > 9.0 || ntu >= 55) {
     return {
       code: 'KRITIS',
-      themeClass: 'kritis-theme',
-      label: 'Kritis • Dispatch Darurat Hari Ini!',
-      tagClass: 'tag-crit',
-      headline: 'DARURAT EFLUEN: Segera Kuras Hari Ini!',
-      detail: 'Ambang kritis terlampaui. Tim darurat dikerahkan sore ini di luar jam masak agar tidak memicu bau selokan & sanksi suspend Rp6 juta/hari.'
+      pill: 'st-crit',
+      theme: 'kritis-theme',
+      shortText: 'Kritis • Dispatch Darurat Hari Ini!',
+      desc: 'Ambang kritis terlampaui! Tim rute terdekat dikerahkan sore ini di luar jam produksi untuk mencegah luapan lemak & sanksi suspend Rp6 juta/hari.'
     };
   }
   if (fatCm >= 8.0 || ph < 6.3 || ph > 8.7 || ntu >= 40) {
     return {
       code: 'WASPADA',
-      themeClass: 'waspada-theme',
-      label: 'Waspada • Jadwal Kuras H-2',
-      tagClass: 'tag-warn',
-      headline: 'Peringatan Dini Grease Trap Aktif',
-      detail: 'Lapisan lemak melampaui ambang peringatan 8,0 cm. Dapur otomatis masuk jadwal kuras rute bersama sebelum melewati baku mutu.'
+      pill: 'st-warn',
+      theme: 'waspada-theme',
+      shortText: 'Waspada • Jadwal Kuras H-2',
+      desc: 'Ketebalan lemak melampaui ambang peringatan dini 8,0 cm. Sistem telah menjadwalkan pengurasan rute bersama sebelum efluen melewati baku mutu.'
     };
   }
   return {
     code: 'AMAN',
-    themeClass: '',
-    label: 'Patuh & Terkendali (Aman)',
-    tagClass: 'tag-ok',
-    headline: 'Status Kepatuhan SPPG Aman & Stabil',
-    detail: 'Seluruh parameter grease trap & outlet IPAL memenuhi Peraturan BGN No. 1/2026. Laporan kepatuhan terekam otomatis.'
+    pill: 'st-ok',
+    theme: '',
+    shortText: 'Patuh & Terkendali (Aman)',
+    desc: 'Ketinggian lemak grease trap, pH, dan kekeruhan outlet IPAL memenuhi baku mutu Peraturan BGN No. 1/2026. Laporan terekam otomatis.'
   };
 }
 
-/* FULLSCREEN APP RECORDING MODE */
-function toggleAppOnlyMode(enable) {
-  document.body.classList.toggle('app-only-mode', enable);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (enable) {
-    toast('Mode Fokus Aplikasi aktif — siap direkam atau didemokan!');
-  }
+/* POPULATE SELECTORS */
+function syncDropdowns() {
+  ['hero-sppg-select', 'p-sppg-sel'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = state.kitchens
+      .map((k) => `<option value="${k.id}" ${k.id === state.activeSppgId ? 'selected' : ''}>${k.shortName}</option>`)
+      .join('');
+  });
 }
 
-/* PHONE BOTTOM NAV SWITCHING */
-function switchPhoneScreen(screenName) {
-  const screens = ['discover', 'map', 'home', 'siaga', 'profile'];
-  screens.forEach((s) => {
-    const scr = document.getElementById('pscreen-' + s);
-    const btn = document.getElementById('bnav-' + s);
-    if (scr) scr.classList.toggle('active', s === screenName);
-    if (btn) btn.classList.toggle('active', s === screenName);
+function selectKitchen(id) {
+  state.activeSppgId = id;
+  saveState();
+  renderEverything();
+}
+
+/* HERO 3-DEVICE STAGE + BIRKAR A/B/C OPTICAL CALLOUT SCHEMATIC */
+function renderHeroStage() {
+  const k = activeKitchen();
+  const st = evaluateStatus(k.fatCm, k.ph, k.ntu);
+
+  document.getElementById('hero-node-id').textContent = k.nodeId;
+  document.getElementById('hero-fat-val').textContent = dec(k.fatCm, 1) + ' cm';
+  document.getElementById('hero-ph-val').textContent = dec(k.ph, 1);
+  document.getElementById('hero-ntu-val').textContent = Math.round(k.ntu) + ' NTU';
+
+  // Left Kepala SPPG mini phone
+  const badge = document.getElementById('rp-left-badge');
+  badge.className = 'pill-status ' + st.pill;
+  badge.textContent = st.code;
+  document.getElementById('rp-left-sppg').textContent = k.shortName;
+  document.getElementById('rp-left-fat').textContent = dec(k.fatCm, 1) + ' cm';
+  document.getElementById('rp-left-note').textContent = st.shortText;
+
+  // Birkar-inspired precision technical schematic with A, B, C leader-line rings
+  const fatH = Math.max(8, Math.min(68, (k.fatCm / 12) * 68));
+  const fatCol = st.code === 'KRITIS' ? '#ef4444' : st.code === 'WASPADA' ? '#f59e0b' : '#08deaa';
+
+  document.getElementById('hero-schematic-svg').innerHTML = `
+    <svg viewBox="0 0 560 175" width="100%" height="175" style="background:#090d0b; border-radius:10px; display:block;">
+      <!-- Subtle Blueprint Grid -->
+      <line x1="0" y1="44" x2="560" y2="44" stroke="rgba(255,255,255,0.05)" />
+      <line x1="0" y1="88" x2="560" y2="88" stroke="rgba(255,255,255,0.05)" />
+      <line x1="0" y1="132" x2="560" y2="132" stroke="rgba(255,255,255,0.05)" />
+
+      <!-- Grease Trap Vessel -->
+      <rect x="64" y="38" width="240" height="114" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" />
+      <!-- Fat Layer -->
+      <rect x="66" y="54" width="166" height="${fatH}" fill="${fatCol}" opacity="0.86" />
+      <!-- Clarified Water -->
+      <rect x="66" y="${54 + fatH}" width="236" height="${Math.max(14, 96 - fatH)}" fill="#38bdf8" opacity="0.22" />
+      <!-- Baffles -->
+      <line x1="128" y1="48" x2="128" y2="134" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" />
+      <line x1="232" y1="38" x2="232" y2="124" stroke="rgba(255,255,255,0.5)" stroke-width="2.2" />
+      <!-- 8cm Early Warning Threshold -->
+      <line x1="66" y1="99" x2="232" y2="99" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="1.2" />
+
+      <!-- Outlet Pipe to IPAL -->
+      <rect x="304" y="88" width="110" height="16" fill="rgba(56,189,248,0.25)" stroke="rgba(255,255,255,0.35)" />
+
+      <!-- Birkar-style Callout Ring A (Ultrasonic Sensor) -->
+      <circle cx="156" cy="38" r="7" fill="none" stroke="#08deaa" stroke-width="1.4" />
+      <line x1="163" y1="34" x2="195" y2="18" stroke="#08deaa" stroke-width="1" />
+      <text x="200" y="21" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#08deaa">A · SENSOR ULTRASONIK 12V</text>
+
+      <!-- Birkar-style Callout Ring B (Fat Layer Thickness) -->
+      <circle cx="182" cy="${54 + Math.min(fatH / 2, 32)}" r="7" fill="none" stroke="#ffffff" stroke-width="1.3" />
+      <line x1="189" y1="${54 + Math.min(fatH / 2, 32)}" x2="335" y2="54" stroke="rgba(255,255,255,0.65)" stroke-width="1" />
+      <text x="340" y="53" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="11.5" fill="#ffffff">B · Lemak terukur ${dec(k.fatCm, 1)} cm (Ambang 8,0 cm)</text>
+
+      <!-- Birkar-style Callout Ring C (Outlet pH & NTU) -->
+      <circle cx="358" cy="96" r="7" fill="none" stroke="#08deaa" stroke-width="1.4" />
+      <line x1="364" y1="101" x2="388" y2="128" stroke="#08deaa" stroke-width="1" />
+      <text x="340" y="142" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#e2e8f0">C · OUTLET pH ${dec(k.ph, 1)} | ${Math.round(k.ntu)} NTU</text>
+    </svg>
+  `;
+}
+
+/* MODULE 02: TASA INTERACTIVE ARCHITECTURE TABS */
+function selectArchitectureTab(idx, btn) {
+  document.querySelectorAll('.tasa-pill-tab').forEach((b) => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderArchitectureCard(idx);
+}
+
+function renderArchitectureCard(idx) {
+  const item = ARCHITECTURE_TABS[idx];
+  const box = document.getElementById('feat-showcase-content');
+  if (!box) return;
+  box.innerHTML = `
+    <div>
+      <div class="feat-num-circle">${item.num}</div>
+      <div class="mono" style="font-size:0.7rem; letter-spacing:0.09em; color:#09926f; font-weight:700; margin-bottom:8px;">${item.tag}</div>
+      <h3 style="font-family:var(--font-sans); font-size:1.65rem; font-weight:600; line-height:1.18; margin-bottom:12px;">${item.title}</h3>
+      <p style="color:var(--ink-body); font-size:0.94rem; margin-bottom:16px;">${item.desc}</p>
+      <ul style="padding-left:18px; font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+        ${item.bullets.map((b) => `<li style="margin-bottom:6px;">${b}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="feat-visual-panel tabular">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:12px;">
+        <span class="mono" style="font-size:0.7rem; color:var(--mint-vivid);">${item.metricLabel}</span>
+        <span class="mono" style="font-size:0.68rem; opacity:0.65;">DAPURSIRKULAR SPEC</span>
+      </div>
+      <div style="margin:24px 0;">
+        <div style="font-family:var(--font-sans); font-size:clamp(2.6rem, 4.5vw, 3.9rem); font-weight:600; color:var(--mint-vivid); line-height:1;">
+          ${item.metricVal}
+        </div>
+        <p style="font-size:0.88rem; color:var(--ink-on-dark-soft); margin-top:10px;">${item.metricSub}</p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.7rem; color:rgba(255,255,255,0.7);">
+        <span>STATUS: TERINTEGRASI MVP</span>
+        <a href="#simulator-live" style="color:var(--mint-vivid); text-decoration:none;">UJI DI SIMULATOR &rarr;</a>
+      </div>
+    </div>
+  `;
+}
+
+/* MODULE 03: 5-SCREEN MOBILE APP PROTOTYPE */
+function switchPhoneTab(tab) {
+  ['discover', 'map', 'home', 'siaga', 'profile'].forEach((t) => {
+    document.getElementById('pscreen-' + t)?.classList.toggle('active', t === tab);
+    document.getElementById('bnav-' + t)?.classList.toggle('active', t === tab);
   });
   const vp = document.getElementById('phone-viewport');
   if (vp) vp.scrollTop = 0;
-  closePhoneSheet();
+  closePhoneModal();
 }
 
-function jumpToPhoneFeature(screenName, pillBtn) {
-  document.querySelectorAll('.feature-white-pill').forEach((b) => b.classList.remove('active-pill'));
-  if (pillBtn) pillBtn.classList.add('active-pill');
-  switchPhoneScreen(screenName);
-}
+function renderPhoneApp() {
+  const k = activeKitchen();
+  const st = evaluateStatus(k.fatCm, k.ph, k.ntu);
 
-function scrollAndOpenScreen(screenName) {
-  switchPhoneScreen(screenName);
-  document.getElementById('top').scrollIntoView({ behavior: 'smooth' });
-}
+  // Screen 3: Home
+  const bg = document.getElementById('p-home-bg');
+  bg.className = 'home-atmos tabular ' + st.theme;
+  document.getElementById('p-home-fat').textContent = dec(k.fatCm, 1) + ' cm';
+  document.getElementById('p-home-status').textContent = st.shortText;
+  document.getElementById('p-home-ph').textContent = 'pH: ' + dec(k.ph, 1);
+  document.getElementById('p-home-ntu').textContent = Math.round(k.ntu) + ' NTU';
+  document.getElementById('p-bgn-desc').textContent = st.desc;
 
-/* POPULATE KITCHEN DROPDOWN */
-function renderKitchenDropdown() {
-  const sel = document.getElementById('phone-sppg-select');
-  if (!sel) return;
-  sel.innerHTML = state.kitchens
-    .map((k) => `<option value="${k.id}" ${k.id === state.activeSppgId ? 'selected' : ''}>📍 ${k.shortName}</option>`)
-    .join('');
-}
-
-function changeActiveKitchen(id) {
-  state.activeSppgId = id;
-  saveAppState();
-  renderAllPhoneScreens();
-}
-
-/* RENDER SCREEN 3: HOME SENSOR MONITORING */
-function renderPhoneHome() {
-  const k = getActiveKitchen();
-  const risk = getRiskProfile(k.fatCm, k.ph, k.ntu);
-
-  const bg = document.getElementById('home-atmos-bg');
-  bg.className = 'home-atmos tabular ' + risk.themeClass;
-
-  document.getElementById('home-fat-reading').textContent = fmtDec(k.fatCm, 1) + ' cm';
-  document.getElementById('home-status-label').textContent = risk.label;
-  document.getElementById('home-ph-tag').textContent = 'pH Outlet: ' + fmtDec(k.ph, 1);
-  document.getElementById('home-ntu-tag').textContent = 'Kekeruhan: ' + Math.round(k.ntu) + ' NTU';
-
-  // Animated Grease Trap Tank Mini SVG
-  const fatHeight = Math.max(8, Math.min(46, (k.fatCm / 12) * 46));
-  const fatFill = risk.code === 'KRITIS' ? '#ef4444' : risk.code === 'WASPADA' ? '#fbbf24' : '#34d399';
-  document.getElementById('home-hero-svg').innerHTML = `
-    <svg width="150" height="86" viewBox="0 0 150 86">
-      <rect x="25" y="16" width="100" height="62" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
-      <rect x="52" y="4" width="46" height="12" rx="4" fill="#34d399" />
-      <text x="75" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#04241b">IOT 12V</text>
-      <rect x="27" y="24" width="96" height="${fatHeight}" rx="4" fill="${fatFill}" opacity="0.9" />
-      <rect x="27" y="${24 + fatHeight}" width="96" height="${Math.max(8, 52 - fatHeight)}" rx="4" fill="#38bdf8" opacity="0.4" />
-      <line x1="26" y1="54" x2="124" y2="54" stroke="#fca5a5" stroke-width="1.3" stroke-dasharray="3,3" />
-    </svg>
-  `;
-
-  // 4-Day prediction strip
-  const dailyAcc = 0.85;
-  const days = ['Hari Ini', 'Besok', 'H+2', 'H+3'];
-  document.getElementById('home-forecast-days').innerHTML = days
-    .map((lbl, idx) => {
-      const proj = Math.min(11.9, k.fatCm + idx * dailyAcc);
-      const ico = proj >= 10 ? '&#128308;' : proj >= 8 ? '&#128993;' : '&#128994;';
-      return `
-        <div class="f-day">
-          <div class="f-day-lbl">${lbl}</div>
-          <div class="f-day-ico">${ico}</div>
-          <div class="f-day-val">${fmtDec(proj, 1)} cm</div>
-        </div>
-      `;
+  const labels = ['Hari Ini', 'Besok', 'H+2', 'H+3'];
+  document.getElementById('p-forecast-grid').innerHTML = labels
+    .map((l, i) => {
+      const val = Math.min(11.8, k.fatCm + i * 0.85);
+      const dot = val >= 10 ? '&#128308;' : val >= 8 ? '&#128993;' : '&#128994;';
+      return `<div class="f-day"><div style="opacity:0.75; font-size:0.62rem;">${l}</div><div style="margin:2px 0;">${dot}</div><strong>${dec(val, 1)}</strong></div>`;
     })
     .join('');
 
-  document.getElementById('home-bgn-headline').textContent = `${risk.headline} (${k.shortName})`;
-  document.getElementById('home-bgn-meta').textContent = risk.detail;
+  // Screen 5: Profile
+  document.getElementById('p-prof-name').textContent = k.shortName;
+  document.getElementById('p-prof-pic').textContent = k.pic;
+  document.getElementById('p-prof-node').textContent = k.nodeId;
+  const pBadge = document.getElementById('p-prof-badge');
+  pBadge.className = 'pill-status ' + st.pill;
+  pBadge.textContent = st.code === 'KRITIS' ? 'SIAGA' : 'PATUH';
+  document.getElementById('p-prof-lab').textContent =
+    `BOD ${dec(k.bod, 1)} | COD ${dec(k.cod, 1)} | TSS ${dec(k.tss, 1)} | Lemak ${dec(k.oil, 1)} mg/L`;
+
+  renderPhoneCatalog();
+  renderPhoneVectorMap();
 }
 
-function simulatePhoneSensor(fat, ph, ntu) {
-  const k = getActiveKitchen();
-  k.fatCm = fat;
-  k.ph = ph;
-  k.ntu = ntu;
+function renderPhoneCatalog() {
+  const q = (document.getElementById('p-search')?.value || '').toLowerCase();
+  document.getElementById('p-batch-count').textContent = state.batches.length + ' Batch';
 
-  const risk = getRiskProfile(fat, ph, ntu);
-  const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
-  state.sensorLogs.unshift({
-    time: nowStr,
-    nodeId: k.nodeId,
-    sppg: k.name,
-    fatCm: fat,
-    ph: ph,
-    ntu: ntu,
-    status: risk.code,
-    note: risk.code === 'AMAN' ? 'Uji simulasi normal; efluen aman' : 'Uji simulasi ambang -> Peringatan dini otomatis terpicu!'
-  });
+  const list = state.batches.filter(
+    (b) => !q || b.id.toLowerCase().includes(q) || b.sppg.toLowerCase().includes(q) || b.mitraOrg.toLowerCase().includes(q)
+  );
 
-  saveAppState();
-  renderAllPhoneScreens();
-  toast(`Sensor ${k.nodeId}: Lemak ${fmtDec(fat, 1)} cm | pH ${fmtDec(ph, 1)} | ${ntu} NTU (${risk.code})`);
-}
-
-/* RENDER SCREEN 2: VECTOR ROUTE MAP (EXACT FRAME 02 STYLE!) */
-function renderPhoneMap(focusTarget = null) {
-  const k = getActiveKitchen();
-  const target = focusTarget || k.id;
-
-  let destTitle = k.shortName;
-  let dist = k.distKm;
-  let eta = k.etaText;
-  let destPt = k.mapCoords;
-
-  if (target === 'MAGGOT') {
-    destTitle = 'BSF Agro Sirkular Sidoarjo (Maggot)';
-    dist = '5,6 km';
-    eta = '~14 mnt • Offtaker Pakan';
-    destPt = { x: 255, y: 305 };
-  } else if (target === 'BIOFUEL') {
-    destTitle = 'PT Hijau Energi Biofuel (Berizin)';
-    dist = '6,8 km';
-    eta = '~16 mnt • Biodiesel/SAF';
-    destPt = { x: 95, y: 325 };
-  } else if (target === 'LAB') {
-    destTitle = 'Lab Uji Lingkungan Terakreditasi';
-    dist = '3,4 km';
-    eta = '~9 mnt • Uji Triwulan BGN';
-    destPt = { x: 268, y: 95 };
-  }
-
-  document.getElementById('map-dest-lbl').textContent = destTitle;
-  document.getElementById('map-dist-pill').textContent = dist;
-  document.getElementById('map-eta-lbl').textContent = eta;
-
-  const originPt = { x: 185, y: 200 };
-  const svg = document.getElementById('vector-map-svg');
-
-  svg.innerHTML = `
-    <!-- Soft Urban Blocks & River Background -->
-    <rect width="350" height="455" fill="#edf3f0" />
-    <path d="M0 190 Q 170 165 350 210" stroke="#bae6fd" stroke-width="22" fill="none" />
-    <path d="M55 0 L 95 455 M 185 0 L 165 455 M 275 0 L 295 455" stroke="#ffffff" stroke-width="11" fill="none" />
-    <path d="M0 95 L 350 120 M 0 265 L 350 245 M 0 365 L 350 350" stroke="#ffffff" stroke-width="10" fill="none" />
-
-    <!-- Area Labels -->
-    <text x="20" y="84" font-size="9" font-weight="800" fill="#94a3b8" letter-spacing="1">GRESIK</text>
-    <text x="205" y="135" font-size="9" font-weight="800" fill="#94a3b8" letter-spacing="1">RUNGKUT SURABAYA</text>
-    <text x="115" y="285" font-size="9" font-weight="800" fill="#94a3b8" letter-spacing="1">WARU SIDOARJO</text>
-
-    <!-- Active Dashed Route Polyline -->
-    <line x1="${originPt.x}" y1="${originPt.y}" x2="${destPt.x}" y2="${destPt.y}" stroke="#2563eb" stroke-width="4" stroke-dasharray="8,6" stroke-linecap="round" />
-
-    <!-- Kitchen Pins -->
-    ${state.kitchens
-      .map((item) => {
-        const r = getRiskProfile(item.fatCm, item.ph, item.ntu);
-        const col = r.code === 'KRITIS' ? '#dc2626' : r.code === 'WASPADA' ? '#d97706' : '#0f766e';
-        return `
-        <g style="cursor:pointer" onclick="changeActiveKitchen('${item.id}')">
-          <circle cx="${item.mapCoords.x}" cy="${item.mapCoords.y}" r="15" fill="${col}" stroke="#ffffff" stroke-width="3" />
-          <text x="${item.mapCoords.x}" y="${item.mapCoords.y + 4}" text-anchor="middle" font-size="11" fill="#fff">&#127858;</text>
-          <text x="${item.mapCoords.x}" y="${item.mapCoords.y + 27}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">${item.id}</text>
-        </g>
-      `;
-      })
-      .join('')}
-
-    <!-- Maggot BSF Partner Node -->
-    <g>
-      <circle cx="255" cy="305" r="14" fill="#15803d" stroke="#fff" stroke-width="2.5" />
-      <text x="255" y="309" text-anchor="middle" font-size="11" fill="#fff">&#9851;</text>
-      <text x="255" y="330" text-anchor="middle" font-size="8" font-weight="800" fill="#14532d">Mitra Maggot</text>
-    </g>
-
-    <!-- Biofuel Partner Node -->
-    <g>
-      <circle cx="95" cy="325" r="14" fill="#0369a1" stroke="#fff" stroke-width="2.5" />
-      <text x="95" y="329" text-anchor="middle" font-size="11" fill="#fff">&#9981;</text>
-      <text x="95" y="349" text-anchor="middle" font-size="8" font-weight="800" fill="#0c4a6e">Offtaker Biofuel</text>
-    </g>
-
-    <!-- Lab Uji Node -->
-    <g>
-      <circle cx="268" cy="95" r="13" fill="#6d28d9" stroke="#fff" stroke-width="2.5" />
-      <text x="268" y="99" text-anchor="middle" font-size="10" fill="#fff">&#129514;</text>
-      <text x="268" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#4c1d95">Lab Uji</text>
-    </g>
-
-    <!-- Fleet Origin Node -->
-    <circle cx="${originPt.x}" cy="${originPt.y}" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="4" />
-  `;
-}
-
-function focusMapPin(target, btn) {
-  document.querySelectorAll('.dock-item').forEach((d) => d.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  if (target === 'SDA-03') {
-    renderPhoneMap(getActiveKitchen().id);
-  } else {
-    renderPhoneMap(target);
-  }
-}
-
-/* RENDER SCREEN 1: DISCOVER / TRACEABILITY & REGULATION */
-function setDiscoverFilter(filter, btn) {
-  state.discoverFilter = filter;
-  document.querySelectorAll('.disc-tab').forEach((b) => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderPhoneDiscover();
-}
-
-function renderPhoneDiscover() {
-  const q = (document.getElementById('disc-search-input')?.value || '').toLowerCase();
-  document.getElementById('disc-batch-count').textContent = state.batches.length + ' Batch';
-
-  const items = [
-    ...state.batches.map((b) => ({
-      ...b,
-      priceLabel: fmtRp(b.valueNum),
-      ctaLabel: 'Lacak Batch'
-    })),
-    ...state.regulasiDocs
-  ].filter((it) => {
-    const matchTab = state.discoverFilter === 'all' || it.category === state.discoverFilter;
-    const matchQ = !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q);
-    return matchTab && matchQ;
-  });
-
-  const container = document.getElementById('disc-cards-container');
-  container.innerHTML = items
+  document.getElementById('p-catalog-list').innerHTML = list
     .map(
-      (it) => `
-      <div class="catalog-card" onclick="openItemSheet('${it.id}')">
-        <div class="cat-thumb">${it.icon}</div>
-        <div class="cat-body">
-          <div class="cat-badge-row">
-            <span class="cat-tag">${it.tag}</span>
-            <span class="cat-meta">${it.meta}</span>
-          </div>
-          <div class="cat-title">${it.title}</div>
-          <div class="cat-desc">${it.desc}</div>
-          <div class="cat-foot">
-            <span class="cat-price mono">${it.priceLabel}</span>
-            <span class="cat-cta">${it.ctaLabel} &rarr;</span>
-          </div>
+      (b) => `
+      <div class="catalog-card" onclick="openBatchDetail('${b.id}')">
+        <div style="display:flex; justify-content:space-between; font-size:0.66rem; margin-bottom:4px;">
+          <span class="mono" style="font-weight:800; color:#09926f;">${b.id}</span>
+          <span style="color:var(--ink-muted);">${b.time}</span>
+        </div>
+        <div style="font-weight:800; font-size:0.82rem; margin-bottom:4px;">${b.sppg}</div>
+        <div style="font-size:0.72rem; color:var(--ink-body); margin-bottom:8px;">
+          ${dec(b.orgKg, 1)} kg pangan &rarr; Maggot BSF &bull; ${dec(b.ucoLtr, 1)} L jelantah &rarr; Biofuel
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong class="mono" style="font-size:0.82rem;">${rp(b.valRp)}</strong>
+          <span class="pill-status st-ok">Terverifikasi &rarr;</span>
         </div>
       </div>
     `
@@ -531,119 +458,130 @@ function renderPhoneDiscover() {
     .join('');
 }
 
-/* SLIDE-UP BOTTOM SHEET HANDLERS */
-function openItemSheet(itemId) {
-  const batch = state.batches.find((b) => b.id === itemId);
-  const reg = state.regulasiDocs.find((r) => r.id === itemId);
+function setMapFocus(mode) {
+  state.mapFocus = mode;
+  renderPhoneVectorMap();
+}
 
-  const titleEl = document.getElementById('psheet-title');
-  const bodyEl = document.getElementById('psheet-body');
+function renderPhoneVectorMap() {
+  const k = activeKitchen();
+  let dest = k.shortName;
+  let dist = k.dist;
+  let target = k.coords;
 
-  if (batch) {
-    titleEl.textContent = 'Bukti Ketertelusuran Batch';
-    bodyEl.innerHTML = `
-      <div style="background:var(--emerald-50); border:1px solid #bbf7d0; padding:11px; border-radius:12px; margin-bottom:10px;">
-        <div class="mono" style="font-weight:800; color:var(--emerald-900);">${batch.id}</div>
-        <div style="font-size:0.72rem; color:var(--emerald-800);">Serah-Terima: ${batch.time}</div>
-      </div>
-      <p style="margin-bottom:8px;"><strong>Asal Dapur:</strong> ${batch.sppg}</p>
-      <p style="margin-bottom:8px;"><strong>Sisa Pangan Terpilah:</strong> ${fmtDec(batch.organicKg, 1)} kg &rarr; <em>${batch.mitraOrg}</em> (Estimasi ~${fmtDec(batch.organicKg * 0.18, 1)} kg pakan maggot BSF).</p>
-      <p style="margin-bottom:8px;"><strong>Jelantah &amp; Lemak:</strong> ${fmtDec(batch.ucoLiter, 1)} Liter jelantah + ${fmtDec(batch.greaseKg, 1)} kg lemak grease trap &rarr; <em>${batch.mitraUco}</em>.</p>
-      <p style="margin-bottom:12px;"><strong>Nilai Ekonomi Sirkular:</strong> <strong class="mono" style="color:var(--emerald-800);">${fmtRp(batch.valueNum)}</strong> (Acuan jelantah BGN Rp7.000/L).</p>
-      <button type="button" class="btn-submit-full" onclick="closePhoneSheet(); openDesktopAuditModal();">Buka Dokumen Laporan Resmi BGN</button>
-    `;
-  } else if (reg) {
-    titleEl.textContent = reg.meta;
-    bodyEl.innerHTML = `
-      <h4 style="font-size:0.9rem; margin-bottom:8px; color:var(--slate-900);">${reg.title}</h4>
-      <p style="margin-bottom:10px; line-height:1.5;">${reg.desc}</p>
-      <div style="background:var(--slate-100); padding:10px; border-radius:10px; font-size:0.73rem;">
-        <strong>Solusi DapurSirkular:</strong> Mengambil alih seluruh perawatan fisik, pemantauan sensor dini, penyaluran ke mitra berizin, dan pelaporan otomatis tanpa menambah beban staf dapur SPPG.
-      </div>
-    `;
+  if (state.mapFocus === 'MAGGOT') {
+    dest = 'BSF Agro Sirkular Sidoarjo';
+    dist = '5,6 km';
+    target = { x: 248, y: 265 };
+  } else if (state.mapFocus === 'BIOFUEL') {
+    dest = 'PT Hijau Energi Biofuel Jatim';
+    dist = '6,8 km';
+    target = { x: 86, y: 280 };
+  } else if (state.mapFocus === 'LAB') {
+    dest = 'Lab Uji Lingkungan Terakreditasi';
+    dist = '3,4 km';
+    target = { x: 260, y: 74 };
   }
 
-  document.getElementById('phone-sheet-backdrop').classList.add('open');
-}
+  document.getElementById('pmap-dest').textContent = dest;
+  document.getElementById('pmap-dist').textContent = dist;
 
-function openComplianceSheet() {
-  const k = getActiveKitchen();
-  document.getElementById('psheet-title').textContent = '5 Parameter Efluen IPAL';
-  document.getElementById('psheet-body').innerHTML = `
-    <div style="font-weight:800; margin-bottom:8px;">${k.name}</div>
-    <table class="data-table tabular" style="font-size:0.73rem;">
-      <thead><tr><th>Parameter</th><th>Baku Mutu</th><th>Hasil</th></tr></thead>
-      <tbody>
-        <tr><td>pH Outlet (Live)</td><td>6,0 &ndash; 9,0</td><td class="mono"><strong>${fmtDec(k.ph, 1)}</strong></td></tr>
-        <tr><td>BOD (Lab)</td><td>&le; 30 mg/L</td><td class="mono"><strong>${fmtDec(k.bod, 1)}</strong></td></tr>
-        <tr><td>COD (Lab)</td><td>&le; 100 mg/L</td><td class="mono"><strong>${fmtDec(k.cod, 1)}</strong></td></tr>
-        <tr><td>TSS (Lab)</td><td>&le; 30 mg/L</td><td class="mono"><strong>${fmtDec(k.tss, 1)}</strong></td></tr>
-        <tr><td>Minyak &amp; Lemak</td><td>&le; 5,0 mg/L</td><td class="mono"><strong>${fmtDec(k.oilGrease, 1)}</strong></td></tr>
-      </tbody>
-    </table>
-    <button type="button" class="btn-submit-full" onclick="closePhoneSheet(); openDesktopAuditModal();">Cetak Laporan Kepatuhan BGN (A4)</button>
+  const hub = { x: 175, y: 170 };
+  document.getElementById('p-vector-map').innerHTML = `
+    <rect width="330" height="350" fill="#e9ece8" />
+    <path d="M0 155 Q 165 135 330 175" stroke="#bae6fd" stroke-width="18" fill="none" />
+    <path d="M60 0 L 90 350 M 175 0 L 160 350 M 265 0 L 280 350" stroke="#ffffff" stroke-width="9" fill="none" />
+    <path d="M0 80 L 330 95 M 0 230 L 330 215" stroke="#ffffff" stroke-width="8" fill="none" />
+    <line x1="${hub.x}" y1="${hub.y}" x2="${target.x}" y2="${target.y}" stroke="#090b0a" stroke-width="3" stroke-dasharray="6,5" />
+
+    ${state.kitchens
+      .map((item) => {
+        const s = evaluateStatus(item.fatCm, item.ph, item.ntu);
+        const c = s.code === 'KRITIS' ? '#ef4444' : s.code === 'WASPADA' ? '#f59e0b' : '#09926f';
+        return `
+        <g style="cursor:pointer" onclick="selectKitchen('${item.id}')">
+          <circle cx="${item.coords.x}" cy="${item.coords.y}" r="12" fill="${c}" stroke="#fff" stroke-width="2.5" />
+          <text x="${item.coords.x}" y="${item.coords.y + 22}" text-anchor="middle" font-family="JetBrains Mono" font-size="8" font-weight="800">${item.id}</text>
+        </g>`;
+      })
+      .join('')}
+
+    <circle cx="248" cy="265" r="11" fill="#15803d" stroke="#fff" stroke-width="2" />
+    <text x="248" y="285" text-anchor="middle" font-size="8" font-weight="700">Maggot</text>
+
+    <circle cx="86" cy="280" r="11" fill="#0369a1" stroke="#fff" stroke-width="2" />
+    <text x="86" y="300" text-anchor="middle" font-size="8" font-weight="700">Biofuel</text>
+
+    <circle cx="260" cy="74" r="10" fill="#4f46e5" stroke="#fff" stroke-width="2" />
+    <text x="260" y="92" text-anchor="middle" font-size="8" font-weight="700">Lab Uji</text>
+
+    <circle cx="${hub.x}" cy="${hub.y}" r="7" fill="#08deaa" stroke="#090b0a" stroke-width="3" />
   `;
-  document.getElementById('phone-sheet-backdrop').classList.add('open');
 }
 
-function closePhoneSheet() {
-  document.getElementById('phone-sheet-backdrop')?.classList.remove('open');
+function triggerSensorSim(fat, ph, ntu) {
+  const k = activeKitchen();
+  k.fatCm = fat;
+  k.ph = ph;
+  k.ntu = ntu;
+  const st = evaluateStatus(fat, ph, ntu);
+
+  state.logs.unshift({
+    time: new Date().toISOString().slice(0, 19).replace('T', ' '),
+    nodeId: k.nodeId,
+    sppg: k.name,
+    fatCm: fat,
+    ph: ph,
+    ntu: ntu,
+    status: st.code,
+    action: st.code === 'AMAN' ? 'Simulasi sensor normal' : 'Simulasi lewat ambang -> Peringatan dini aktif'
+  });
+
+  saveState();
+  renderEverything();
+  notify(`Sensor ${k.nodeId}: Lemak ${dec(fat, 1)} cm | pH ${dec(ph, 1)} | ${ntu} NTU (${st.code})`);
 }
 
-/* RENDER SCREEN 4: INSPEKSI K3 & KANAL SIAGA */
-function switchSiagaSubtab(mode) {
-  document.getElementById('seg-form-btn').classList.toggle('active', mode === 'form');
-  document.getElementById('seg-chat-btn').classList.toggle('active', mode === 'chat');
-  document.getElementById('siaga-pane-form').classList.toggle('active', mode === 'form');
-  document.getElementById('siaga-pane-chat').classList.toggle('active', mode === 'chat');
-}
-
-function selectActionTile(btn, label) {
-  state.selectedActionType = label;
-  document.querySelectorAll('.inc-tile').forEach((t) => t.classList.remove('selected'));
+function pickTile(btn, actionName) {
+  state.selectedTileAction = actionName;
+  document.querySelectorAll('.inc-tile').forEach((b) => b.classList.remove('selected'));
   btn.classList.add('selected');
 }
 
-function selectUrgencyPill(btn, label) {
-  state.selectedUrgency = label;
-  document.querySelectorAll('.urg-pill').forEach((u) => u.classList.remove('selected'));
-  btn.classList.add('selected');
+function submitInspection() {
+  const fatAfter = Number(document.getElementById('inp-fat').value) || 0.8;
+  const orgKg = Number(document.getElementById('inp-org').value) || 26.5;
+  const ucoLtr = Number(document.getElementById('inp-uco').value) || 24.0;
+  recordCleaningAndBatch(fatAfter, orgKg, ucoLtr);
+  switchPhoneTab('home');
 }
 
-function submitPhoneInspection() {
-  const k = getActiveKitchen();
-  const fatAfter = Number(document.getElementById('m-fat-after').value) || 0.8;
-  const orgKg = Number(document.getElementById('m-org-kg').value) || 25.0;
-  const ucoLtr = Number(document.getElementById('m-uco-ltr').value) || 22.0;
-  const notes = document.getElementById('m-notes').value.trim();
+function quickCompleteCleanFromStage() {
+  recordCleaningAndBatch(0.8, 26.5, 24.0);
+}
 
-  const prevFat = k.fatCm;
+function recordCleaningAndBatch(fatAfter, orgKg, ucoLtr) {
+  const k = activeKitchen();
+  const oldFat = k.fatCm;
   k.fatCm = fatAfter;
   k.ph = 7.2;
   k.ntu = 15;
 
   const valRp = Math.round(ucoLtr * 7000 + orgKg * 1500);
-  const newBatchId = `DS-20261222-${k.id.replace('-', '')}-${state.batches.length + 1}`;
+  const batchId = `DS-20261222-${k.id.replace('-', '')}-${state.batches.length + 1}`;
 
   state.batches.unshift({
-    id: newBatchId,
-    category: 'batch',
-    icon: '&#9851;',
-    tag: state.selectedActionType,
-    meta: 'Baru Saja • K3 OK',
-    title: `Batch ${k.shortName} (${newBatchId})`,
-    desc: `${fmtDec(orgKg, 1)} kg sisa pangan ke pembudidaya maggot + ${fmtDec(ucoLtr, 1)} L jelantah ke mitra biofuel berizin.`,
-    valueNum: valRp,
+    id: batchId,
     sppg: k.name,
-    organicKg: orgKg,
-    ucoLiter: ucoLtr,
-    greaseKg: 12.5,
     time: '22 Des 2026, Baru saja',
+    orgKg,
+    ucoLtr,
     mitraOrg: 'BSF Agro Sirkular Koridor Jatim',
-    mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)'
+    mitraUco: 'PT Hijau Energi Biofuel Jatim (Berizin)',
+    valRp
   });
 
-  state.sensorLogs.unshift({
+  state.logs.unshift({
     time: new Date().toISOString().slice(0, 19).replace('T', ' '),
     nodeId: k.nodeId,
     sppg: k.name,
@@ -651,202 +589,165 @@ function submitPhoneInspection() {
     ph: 7.2,
     ntu: 15,
     status: 'AMAN',
-    note: `${state.selectedActionType}: lemak turun ${fmtDec(prevFat, 1)} -> ${fmtDec(fatAfter, 1)} cm (${notes.slice(0, 42)})`
+    action: `${state.selectedTileAction}: lemak turun ${dec(oldFat, 1)} -> ${dec(fatAfter, 1)} cm (K3 Terverifikasi)`
   });
 
-  state.chats.push({
-    type: 'incoming',
-    sender: 'Sistem Ketertelusuran DapurSirkular',
-    meta: 'Terverifikasi • Baru saja',
-    text: `Inspeksi selesai di ${k.shortName}. Tebal lemak kini ${fmtDec(fatAfter, 1)} cm (AMAN). Batch ${newBatchId} senilai ${fmtRp(valRp)} tercatat.`
-  });
-
-  saveAppState();
-  renderAllPhoneScreens();
-  switchPhoneScreen('home');
-  toast(`Inspeksi tersimpan! Batch ${newBatchId} diterbitkan & status ${k.shortName} kembali AMAN.`);
+  saveState();
+  renderEverything();
+  notify(`Kuras selesai! Batch ${batchId} (${rp(valRp)}) tercatat & status ${k.shortName} AMAN.`);
 }
 
-function renderPhoneChats() {
-  const box = document.getElementById('phone-chat-stream');
-  if (!box) return;
-  box.innerHTML = state.chats
-    .map(
-      (c) => `
-      <div class="chat-bubble ${c.type}">
-        <div class="chat-head-meta">
-          <span>${c.sender}</span>
-          <span>${c.meta}</span>
-        </div>
-        <div>${c.text}</div>
-      </div>
-    `
-    )
-    .join('');
-  box.scrollTop = box.scrollHeight;
+/* PHONE MODALS */
+function openBatchDetail(batchId) {
+  const b = state.batches.find((x) => x.id === batchId);
+  if (!b) return;
+  document.getElementById('p-sheet-title').textContent = 'Rantai Ketertelusuran Batch';
+  document.getElementById('p-sheet-body').innerHTML = `
+    <div class="mono" style="background:var(--canvas-stone); padding:8px 10px; border-radius:8px; font-weight:700; margin-bottom:10px;">${b.id}</div>
+    <p style="margin-bottom:6px;"><strong>Unit Asal:</strong> ${b.sppg}</p>
+    <p style="margin-bottom:6px;"><strong>Sisa Pangan:</strong> ${dec(b.orgKg, 1)} kg &rarr; ${b.mitraOrg} (~${dec(b.orgKg * 0.18, 1)} kg maggot segar).</p>
+    <p style="margin-bottom:6px;"><strong>Minyak Jelantah:</strong> ${dec(b.ucoLtr, 1)} Liter &rarr; ${b.mitraUco}.</p>
+    <p style="margin-bottom:12px;"><strong>Nilai Ekonomi:</strong> <strong class="mono">${rp(b.valRp)}</strong></p>
+    <button type="button" onclick="closePhoneModal(); openReportModal();" style="width:100%; border:none; background:var(--void-black); color:var(--mint-vivid); padding:10px; border-radius:8px; font-family:var(--font-mono); font-size:0.7rem; font-weight:800; cursor:pointer;">BUKA LAPORAN BGN LENGKAP</button>
+  `;
+  document.getElementById('p-sheet-backdrop').classList.add('open');
 }
 
-function sendQuickChat(msg) {
-  const isUrgent = msg.startsWith('DARURAT');
-  state.chats.push({
-    type: isUrgent ? 'alert-sos' : 'outgoing',
-    sender: 'Kepala SPPG (Anda)',
-    meta: 'Baru saja',
-    text: msg
-  });
-  state.chats.push({
-    type: 'incoming',
-    sender: 'Tim Operasi Rute Surabaya Raya',
-    meta: 'Auto-Dispatch • Baru saja',
-    text: 'Pesan diterima. Jadwal armada & manifest angkut telah diperbarui pada rute kawasan sore ini.'
-  });
-  saveAppState();
-  renderPhoneChats();
+function openPhoneBakuMutu() {
+  const k = activeKitchen();
+  document.getElementById('p-sheet-title').textContent = '5 Parameter Baku Mutu IPAL';
+  document.getElementById('p-sheet-body').innerHTML = `
+    <table class="report-table tabular" style="margin-top:4px;">
+      <thead><tr><th>Parameter</th><th>Batas</th><th>Hasil</th></tr></thead>
+      <tbody>
+        <tr><td>pH Outlet</td><td>6,0–9,0</td><td class="mono">${dec(k.ph, 1)}</td></tr>
+        <tr><td>BOD</td><td>&le;30 mg/L</td><td class="mono">${dec(k.bod, 1)}</td></tr>
+        <tr><td>COD</td><td>&le;100 mg/L</td><td class="mono">${dec(k.cod, 1)}</td></tr>
+        <tr><td>TSS</td><td>&le;30 mg/L</td><td class="mono">${dec(k.tss, 1)}</td></tr>
+        <tr><td>Minyak &amp; Lemak</td><td>&le;5,0 mg/L</td><td class="mono">${dec(k.oil, 1)}</td></tr>
+      </tbody>
+    </table>
+  `;
+  document.getElementById('p-sheet-backdrop').classList.add('open');
 }
 
-function sendCustomChat() {
-  const inp = document.getElementById('phone-chat-input');
-  const val = inp.value.trim();
-  if (!val) return;
-  inp.value = '';
-  sendQuickChat(val);
+function closePhoneModal() {
+  document.getElementById('p-sheet-backdrop')?.classList.remove('open');
 }
 
-function triggerUrgentDispatch() {
-  switchSiagaSubtab('chat');
-  sendQuickChat('DARURAT: Sensor grease trap mendekati batas luap, mohon kirim tim kuras darurat hari ini!');
-  toast('Panggilan Kuras Darurat terkirim ke Tim Rute Kawasan!');
+/* CIRCULAR ECONOMY CALCULATOR */
+function updateCircularCalc() {
+  const n = Number(document.getElementById('rng-sppg').value);
+  const org = Number(document.getElementById('rng-org').value);
+  const sus = Number(document.getElementById('rng-sus').value);
+
+  document.getElementById('lbl-c-sppg').textContent = n + ' SPPG';
+  document.getElementById('lbl-c-org').textContent = org + ' kg/hari';
+  document.getElementById('lbl-c-sus').textContent = sus + ' hari';
+
+  const saved = n * sus * 6000000;
+  const sub = n * 2000000;
+  const ratio = saved / sub;
+
+  const ton = (n * org * 22) / 1000;
+  const maggot = ton * 0.18;
+  const kasgot = ton * 0.30;
+
+  const ucoL = n * 550;
+  const ucoRp = ucoL * 7000;
+
+  document.getElementById('out-saved').textContent = rp(saved) + ' / bln';
+  document.getElementById('out-ratio').textContent = `Total biaya langganan ${rp(sub)}/bln (Rasio proteksi ${dec(ratio, 1)}x lipat)`;
+  document.getElementById('out-ton').textContent = dec(ton, 1) + ' Ton / bln';
+  document.getElementById('out-maggot').textContent = `~${dec(maggot, 1)} ton maggot & ${dec(kasgot, 1)} ton kasgot`;
+  document.getElementById('out-uco').textContent =
+    ucoRp >= 1e9 ? 'Rp' + dec(ucoRp / 1e9, 2) + ' M / bln' : 'Rp' + dec(ucoRp / 1e6, 1) + ' Jt / bln';
+  document.getElementById('out-ucoltr').textContent = `${ucoL.toLocaleString('id-ID')} Liter/bln @ Rp7.000/L`;
 }
 
-/* RENDER SCREEN 5: PROFILE & COMPLIANCE CARD */
-function renderPhoneProfile() {
-  const k = getActiveKitchen();
-  const risk = getRiskProfile(k.fatCm, k.ph, k.ntu);
-  document.getElementById('prof-sppg-title').textContent = k.name;
-  document.getElementById('prof-yayasan-sub').textContent = k.yayasan;
-  document.getElementById('prof-card-pic').textContent = k.pic;
-  document.getElementById('prof-card-node').textContent = 'NODE: ' + k.nodeId;
-  document.getElementById('prof-grade-txt').textContent = risk.code === 'KRITIS' ? 'SIAGA' : 'PATUH';
-  document.getElementById('prof-effluent-val').textContent =
-    `BOD ${fmtDec(k.bod, 1)} • COD ${fmtDec(k.cod, 1)} • TSS ${fmtDec(k.tss, 1)} • Lemak ${fmtDec(k.oilGrease, 1)} mg/L`;
-  document.getElementById('form-sppg-short').textContent = k.shortName;
+/* FULLSCREEN FOCUS MODE */
+function toggleFocusApp(on) {
+  document.body.classList.toggle('app-only-mode', on);
+  if (on) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    notify('Mode Fokus Layar HP aktif — siap untuk rekam video demo!');
+  }
 }
 
-/* DESKTOP PRINTABLE REPORT & TKT-3 LOG MODAL */
-function openDesktopAuditModal() {
-  renderDesktopModalContents();
-  document.getElementById('desktop-audit-modal').classList.add('open');
-}
-
-function closeDesktopAuditModal() {
-  document.getElementById('desktop-audit-modal').classList.remove('open');
-}
-
-function renderDesktopModalContents() {
-  const k = getActiveKitchen();
-  document.getElementById('modal-sppg-meta').innerHTML = `
+/* PRINTABLE A4 REPORT & TKT-3 SENSOR LOG MODAL */
+function openReportModal() {
+  const k = activeKitchen();
+  document.getElementById('rep-meta').innerHTML = `
     <div><strong>Unit SPPG:</strong> ${k.name}</div>
-    <div><strong>Mitra Pengelola:</strong> ${k.yayasan}</div>
-    <div><strong>Kepala SPPG:</strong> ${k.pic}</div>
-    <div><strong>Kapasitas:</strong> ${k.portions.toLocaleString('id-ID')} Porsi MBG / Hari</div>
+    <div><strong>Yayasan / Mitra:</strong> ${k.yayasan}</div>
+    <div><strong>Penanggung Jawab:</strong> ${k.pic}</div>
+    <div><strong>Kapasitas:</strong> ${k.portions.toLocaleString('id-ID')} Porsi / Hari</div>
     <div><strong>Alamat:</strong> ${k.address}</div>
-    <div><strong>ID Modul Sensor:</strong> <span class="mono">${k.nodeId}</span> (5&ndash;12V DC IP67)</div>
+    <div><strong>Node Sensor IoT:</strong> <span class="mono">${k.nodeId}</span> (5&ndash;12V DC IP67)</div>
   `;
 
   const phOk = k.ph >= 6.0 && k.ph <= 9.0;
-  document.getElementById('modal-effluent-tbody').innerHTML = `
-    <tr><td><strong>Ketebalan Lemak Grease Trap</strong></td><td>&lt; 8,0 cm (Ambang Dini)</td><td class="mono">${fmtDec(k.fatCm, 1)} cm</td><td>Sensor Ultrasonik IoT</td><td><span class="status-tag ${k.fatCm < 8 ? 'tag-ok' : 'tag-warn'}">${k.fatCm < 8 ? 'Terkendali' : 'Jadwal Kuras Aktif'}</span></td></tr>
-    <tr><td><strong>pH Efluen Outlet IPAL</strong></td><td>6,0 &ndash; 9,0</td><td class="mono">${fmtDec(k.ph, 1)}</td><td>Sensor Elektrokimia IoT</td><td><span class="status-tag ${phOk ? 'tag-ok' : 'tag-crit'}">${phOk ? 'Memenuhi BMAL' : 'Perlu Tindakan'}</span></td></tr>
-    <tr><td><strong>BOD / COD / TSS</strong></td><td>&le;30 / &le;100 / &le;30 mg/L</td><td class="mono">${fmtDec(k.bod, 1)} / ${fmtDec(k.cod, 1)} / ${fmtDec(k.tss, 1)} mg/L</td><td>Uji Lab Terakreditasi</td><td><span class="status-tag tag-ok">Memenuhi BMAL</span></td></tr>
-    <tr><td><strong>Minyak &amp; Lemak Efluen</strong></td><td>&le; 5,0 mg/L</td><td class="mono">${fmtDec(k.oilGrease, 1)} mg/L</td><td>Uji Lab Terakreditasi</td><td><span class="status-tag tag-ok">Memenuhi BMAL</span></td></tr>
+  document.getElementById('rep-eff-tbody').innerHTML = `
+    <tr><td><strong>Ketebalan Lemak Grease Trap</strong></td><td>&lt; 8,0 cm (Ambang Dini)</td><td class="mono">${dec(k.fatCm, 1)} cm</td><td>Sensor Ultrasonik IoT</td><td><span class="pill-status ${k.fatCm < 8 ? 'st-ok' : 'st-warn'}">${k.fatCm < 8 ? 'Terkendali' : 'Terjadwal Kuras'}</span></td></tr>
+    <tr><td><strong>pH Efluen Outlet IPAL</strong></td><td>6,0 &ndash; 9,0</td><td class="mono">${dec(k.ph, 1)}</td><td>Sensor Elektrokimia IoT</td><td><span class="pill-status ${phOk ? 'st-ok' : 'st-crit'}">${phOk ? 'Memenuhi BMAL' : 'Perlu Tindakan'}</span></td></tr>
+    <tr><td><strong>BOD / COD / TSS</strong></td><td>&le;30 / &le;100 / &le;30 mg/L</td><td class="mono">${dec(k.bod, 1)} / ${dec(k.cod, 1)} / ${dec(k.tss, 1)} mg/L</td><td>Lab Terakreditasi</td><td><span class="pill-status st-ok">Memenuhi BMAL</span></td></tr>
+    <tr><td><strong>Minyak &amp; Lemak Efluen</strong></td><td>&le; 5,0 mg/L</td><td class="mono">${dec(k.oil, 1)} mg/L</td><td>Lab Terakreditasi</td><td><span class="pill-status st-ok">Memenuhi BMAL</span></td></tr>
   `;
 
-  document.getElementById('modal-sensorlog-tbody').innerHTML = state.sensorLogs
+  document.getElementById('rep-log-tbody').innerHTML = state.logs
     .slice(0, 8)
     .map((l) => {
-      const tc = l.status === 'KRITIS' ? 'tag-crit' : l.status === 'WASPADA' ? 'tag-warn' : 'tag-ok';
-      return `
-        <tr>
-          <td class="mono">${l.time}</td>
-          <td class="mono"><strong>${l.nodeId}</strong></td>
-          <td>${l.sppg}</td>
-          <td class="mono">${fmtDec(l.fatCm, 1)} cm</td>
-          <td class="mono">${fmtDec(l.ph, 1)}</td>
-          <td class="mono">${Math.round(l.ntu)} NTU</td>
-          <td><span class="status-tag ${tc}">${l.status}</span> ${l.note}</td>
-        </tr>
-      `;
+      const cls = l.status === 'KRITIS' ? 'st-crit' : l.status === 'WASPADA' ? 'st-warn' : 'st-ok';
+      return `<tr><td class="mono">${l.time}</td><td class="mono"><strong>${l.nodeId}</strong></td><td>${l.sppg}</td><td class="mono">${dec(l.fatCm, 1)} cm</td><td class="mono">${dec(l.ph, 1)}</td><td class="mono">${Math.round(l.ntu)} NTU</td><td><span class="pill-status ${cls}">${l.status}</span> ${l.action}</td></tr>`;
     })
     .join('');
 
-  document.getElementById('modal-batches-tbody').innerHTML = state.batches
+  document.getElementById('rep-batch-tbody').innerHTML = state.batches
     .slice(0, 6)
     .map(
-      (b) => `
-      <tr>
-        <td class="mono"><strong>${b.id}</strong></td>
-        <td>${b.time}</td>
-        <td>${b.sppg}</td>
-        <td>${fmtDec(b.organicKg, 1)} kg &rarr; ${b.mitraOrg}</td>
-        <td>${fmtDec(b.ucoLiter, 1)} L &rarr; ${b.mitraUco}</td>
-        <td class="mono"><strong>${fmtRp(b.valueNum)}</strong></td>
-      </tr>
-    `
+      (b) =>
+        `<tr><td class="mono"><strong>${b.id}</strong></td><td>${b.time}</td><td>${b.sppg}</td><td>${dec(b.orgKg, 1)} kg &rarr; ${b.mitraOrg}</td><td>${dec(b.ucoLtr, 1)} L &rarr; ${b.mitraUco}</td><td class="mono"><strong>${rp(b.valRp)}</strong></td></tr>`
     )
     .join('');
+
+  document.getElementById('report-modal').classList.add('open');
 }
 
-/* SHOWCASE CALCULATOR */
-function runImpactCalc() {
-  const n = Number(document.getElementById('c-sppg').value);
-  const org = Number(document.getElementById('c-org').value);
-  const sus = Number(document.getElementById('c-sus').value);
-
-  document.getElementById('c-lbl-sppg').textContent = n + ' SPPG';
-  document.getElementById('c-lbl-org').textContent = org + ' kg/hari';
-  document.getElementById('c-lbl-sus').textContent = sus + ' hari';
-
-  const saved = n * sus * 6000000;
-  const subCost = n * 2000000;
-  const ratio = saved / subCost;
-
-  const tonOrg = (n * org * 22) / 1000;
-  const maggot = tonOrg * 0.18;
-  const kasgot = tonOrg * 0.30;
-
-  const ucoLtr = n * 550;
-  const ucoVal = ucoLtr * 7000;
-
-  document.getElementById('c-out-saved').textContent = fmtRp(saved) + ' / bln';
-  document.getElementById('c-out-ratio').textContent =
-    `Biaya langganan ${fmtRp(subCost)}/bln (Rasio proteksi ${fmtDec(ratio, 1)}x lipat)`;
-
-  document.getElementById('c-out-ton').textContent = fmtDec(tonOrg, 1) + ' Ton / bln';
-  document.getElementById('c-out-maggot').textContent = `~${fmtDec(maggot, 1)} ton maggot & ${fmtDec(kasgot, 1)} ton kasgot`;
-
-  document.getElementById('c-out-uco').textContent =
-    ucoVal >= 1e9 ? 'Rp' + fmtDec(ucoVal / 1e9, 2) + ' M / bln' : 'Rp' + fmtDec(ucoVal / 1e6, 1) + ' Jt / bln';
-  document.getElementById('c-out-ucoltr').textContent = `${ucoLtr.toLocaleString('id-ID')} Liter/bln @ Rp7.000/L`;
+function closeReportModal() {
+  document.getElementById('report-modal').classList.remove('open');
 }
 
-function renderAllPhoneScreens() {
-  renderKitchenDropdown();
-  renderPhoneHome();
-  renderPhoneMap();
-  renderPhoneDiscover();
-  renderPhoneChats();
-  renderPhoneProfile();
+function updateSurabayaClock() {
+  const el = document.getElementById('live-sby-clock');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+  el.textContent = fmt.format(new Date()).replace(/\./g, ':') + ' WIB';
 }
 
-function toast(text) {
-  const el = document.getElementById('toast-msg');
-  el.textContent = text;
-  el.classList.add('show');
-  clearTimeout(window.__tTimer);
-  window.__tTimer = setTimeout(() => el.classList.remove('show'), 3300);
+function notify(msg) {
+  const bar = document.getElementById('toast-bar');
+  bar.textContent = msg;
+  bar.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => bar.classList.remove('show'), 3300);
+}
+
+function renderEverything() {
+  syncDropdowns();
+  renderHeroStage();
+  renderPhoneApp();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderAllPhoneScreens();
-  runImpactCalc();
+  renderEverything();
+  renderArchitectureCard(0);
+  updateCircularCalc();
+  updateSurabayaClock();
+  setInterval(updateSurabayaClock, 1000);
 });
