@@ -1,6 +1,8 @@
-# DapurSirkular — Layanan Kepatuhan & Pemanfaatan Limbah Dapur MBG (SPPG)
+# DapurSirkular — Infrastruktur Kepatuhan & Nilai Sirkular Limbah SPPG
 
-Purwarupa Aplikasi Mobile Interaktif (5 Layar) & Pitch Showcase Website untuk **Sustainable Industry Hack 2026** (*Track 5: Circular Business Innovation*) — Science and Technology Park (STP) UPN "Veteran" Jawa Timur.
+**Live Demo (GitHub Pages):** [https://mahdifarras.github.io/dapursirkular/](https://mahdifarras.github.io/dapursirkular/)
+
+Purwarupa Multi-Perangkat (*Kepala SPPG View, Teknisi K3 View, & Web Telemetry Control*), Simulator Aplikasi Mobile 5-Layar, serta Pitch Showcase untuk **Sustainable Industry Hack 2026** (*Track 5: Circular Business Innovation*) — Science and Technology Park (STP) UPN "Veteran" Jawa Timur.
 
 ## Fitur Utama
 1. **Simulator Aplikasi Mobile 5-Layar Interaktif**
