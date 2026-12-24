@@ -3,966 +3,751 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DapurSirkular — Infrastruktur Kepatuhan & Nilai Sirkular Limbah SPPG</title>
-  <meta name="description" content="Layanan berlangganan kepatuhan Peraturan BGN No. 1/2026 dan pemanfaatan limbah dapur Makan Bergizi Gratis (SPPG) berbasis sensor peringatan dini IoT dan dasbor ketertelusuran waste-to-value." />
+  <title>DapurSirkular — Layanan kepatuhan dan pemanfaatan limbah SPPG</title>
+  <meta name="description" content="Layanan langganan perawatan grease trap, pemantauan sensor air limbah, penyaluran sisa pangan serta jelantah, dan laporan kepatuhan Peraturan BGN No. 1/2026 untuk dapur Makan Bergizi Gratis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=JetBrains+Mono:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- EXIT FULLSCREEN DEMO BUTTON -->
-  <button type="button" class="exit-focus-btn" onclick="toggleFocusApp(false)">
-    &larr; Kembali ke Showcase
-  </button>
-
-  <!-- ======================================================================= -->
-  <!-- FLOATING DESCYCLE-INSPIRED BLACK NAVBAR + SPLIT DUAL-SHAPE CTA          -->
-  <!-- ======================================================================= -->
-  <header class="floating-header-wrap">
-    <div class="des-navbar">
-      <a href="#top" class="des-brand">
-        <span class="des-brand-mark">DS</span>
-        <span class="des-brand-text">DapurSirkular</span>
+  <!-- QUIET TOP NAVIGATION -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="#top" class="brand-link">
+        <svg class="brand-glyph" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="14" height="12" rx="2.5" />
+          <line x1="2" y1="8" x2="16" y2="8" />
+          <line x1="7" y1="8" x2="7" y2="13" />
+          <line x1="11" y1="5" x2="11" y2="11" />
+        </svg>
+        <span class="brand-wordmark">DapurSirkular</span>
       </a>
 
-      <nav class="des-nav-links" aria-label="Navigasi Utama">
-        <a href="#urgensi">01 Masalah</a>
-        <a href="#sistem">02 Sistem</a>
-        <a href="#simulator-live">03 Aplikasi Live</a>
-        <a href="#kompetitor">04 Kompetitor</a>
-        <a href="#bmc">05 Model Bisnis</a>
-        <a href="#finansial">06 Finansial</a>
+      <nav class="nav-items" aria-label="Navigasi halaman">
+        <a href="#purwarupa">Purwarupa</a>
+        <a href="#masalah">Masalah</a>
+        <a href="#kalkulator">Dampak sirkular</a>
+        <a href="#perbandingan">Perbandingan</a>
+        <a href="#model-bisnis">Model bisnis</a>
       </nav>
 
-      <div class="des-nav-right">
-        <button type="button" class="nav-ghost-btn" onclick="toggleFocusApp(true)">
-          Mode Fokus HP
-        </button>
-        <button type="button" class="split-cta" onclick="openReportModal()">
-          <span class="split-cta-label">Laporan BGN</span>
-          <span class="split-cta-arrow">&rarr;</span>
-        </button>
+      <div class="nav-right">
+        <button type="button" class="nav-quiet-link" onclick="jumpToAppView('laporan')">Laporan BGN</button>
+        <a href="#purwarupa" class="btn btn-primary btn-sm">Buka dasbor</a>
       </div>
     </div>
   </header>
 
-  <!-- ======================================================================= -->
-  <!-- HERO MODULE: EDITORIAL DISPLAY + TASA 3-DEVICE OVERLAPPING STAGE        -->
-  <!-- ======================================================================= -->
-  <div id="top" class="module-wrap hide-in-app-mode">
-    <section class="module module-hero">
-      <div class="hero-editorial-top">
-        <div class="hero-eyebrow-pill">
-          <span>&#9679;</span>
-          <span>Sustainable Industry Hack 2026 &middot; Track 5 Circular Business</span>
+  <!-- HERO + FULL-PROPORTION DESKTOP APP SHELL RISING BELOW -->
+  <main id="top">
+    <section class="hero-wrap">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <div class="hero-context">Peraturan BGN No. 1/2026 · Koridor Surabaya, Sidoarjo, Gresik</div>
+          <h1 class="hero-headline">
+            Rawat IPAL dapur MBG sebelum operasi terhenti
+          </h1>
+          <p class="hero-subhead">
+            DapurSirkular merawat grease trap secara terjadwal, memantau kualitas air limbah dengan sensor peringatan dini, menyalurkan sisa pangan serta jelantah, dan menyusun laporan kepatuhan otomatis
+          </p>
+          <div class="hero-actions">
+            <a href="#purwarupa" class="btn btn-primary">Coba dasbor langsung</a>
+            <button type="button" class="btn btn-secondary" onclick="jumpToAppView('laporan')">Cetak laporan BGN</button>
+          </div>
         </div>
 
-        <h1 class="hero-h1">
-          Infrastruktur kepatuhan limbah SPPG,<br />
-          <span class="serif-italic">tanpa bangun IPAL baru.</span>
-        </h1>
-
-        <p class="hero-lede">
-          Layanan langganan bulanan yang mengambil alih kewajiban <strong>Peraturan BGN No. 1/2026</strong> bagi dapur Makan Bergizi Gratis: sensor peringatan dini <em>grease trap</em> &amp; IPAL, kuras terjadwal berprotokol K3, laporan otomatis, serta hilirisasi sisa pangan ke <strong>Maggot BSF</strong> dan jelantah ke <strong>Biofuel</strong>.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#simulator-live" class="split-cta">
-            <span class="split-cta-label">Jelajahi Aplikasi 5-Layar</span>
-            <span class="split-cta-arrow">&darr;</span>
-          </a>
-          <button type="button" class="split-cta ghost-variant" onclick="openReportModal()">
-            <span class="split-cta-label">Bukti Log Sensor TKT-3 &amp; PDF</span>
-            <span class="split-cta-arrow">&nearr;</span>
-          </button>
+        <!-- HERO VISUAL MOMENT: LIVE GLYPH SEPARATOR SCENE -->
+        <div class="hero-moment" aria-label="Visualisasi penampang pemisahan lapisan lemak grease trap dan saluran efluen IPAL dalam karakter telemetri">
+          <canvas id="glyph-canvas" width="680" height="360"></canvas>
+          <span class="glyph-pin pin-1" id="hero-pin-fat">Lemak 8,6 cm</span>
+          <span class="glyph-pin pin-2" id="hero-pin-route">Kuras terjadwal H-2</span>
+          <span class="glyph-pin pin-3" id="hero-pin-ph">Outlet pH 6,4</span>
+          <span class="glyph-pin pin-4">Jelantah 550 L/bln</span>
         </div>
       </div>
 
-      <!-- TASA-STYLE 3-DEVICE OVERLAPPING INTERACTIVE STAGE -->
-      <div class="tasa-stage-wrap tabular">
-
-        <!-- Handwritten Left Callout (Tasa Style!) -->
-        <div class="hand-callout left-note">
-          <span>Kepala SPPG view</span>
-          <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="#08deaa" stroke-width="2.2" stroke-linecap="round">
-            <path d="M4 6 Q 22 4 36 22 M 28 23 L 37 23 L 35 14" />
-          </svg>
+      <!-- FULL DESKTOP PRODUCT PREVIEW WINDOW -->
+      <div id="purwarupa" class="app-window">
+        <div class="window-bar">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="window-title">DapurSirkular — Dasbor kepatuhan dan ketertelusuran SPPG</div>
+          <div class="window-title" id="live-clock">--:-- WIB</div>
         </div>
 
-        <!-- Handwritten Right Callout (Tasa Style!) -->
-        <div class="hand-callout right-note">
-          <span>Teknisi K3 view</span>
-          <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="#08deaa" stroke-width="2.2" stroke-linecap="round">
-            <path d="M38 6 Q 20 4 6 22 M 14 23 L 5 23 L 7 14" />
-          </svg>
-        </div>
-
-        <div class="stage-devices-grid">
-
-          <!-- LEFT DEVICE: KEPALA SPPG VIEW -->
-          <div class="role-phone">
-            <div class="rp-bar">
-              <span>Kepala SPPG</span>
-              <span id="rp-left-badge" class="pill-status st-warn">WASPADA</span>
+        <div class="app-layout">
+          <!-- 256px SIDEBAR -->
+          <aside class="app-sidebar">
+            <div class="sidebar-brand">
+              <span style="font-size:15px; font-weight:500;">DapurSirkular</span>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">TKT 3</span>
             </div>
-            <div class="rp-body">
-              <div style="font-size:0.7rem; color:var(--ink-muted);" id="rp-left-sppg">SPPG Sidoarjo Waru 03</div>
-              <div style="font-family:var(--font-sans); font-size:1.95rem; font-weight:700; margin:4px 0 2px;" class="mono" id="rp-left-fat">8,6 cm</div>
-              <div style="font-size:0.72rem; font-weight:700; color:#09926f; margin-bottom:10px;" id="rp-left-note">Jadwal kuras rute aktif H-2</div>
 
-              <div style="background:var(--canvas-stone); border-radius:10px; padding:10px; margin-bottom:10px; font-size:0.72rem;">
-                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                  <span>Proteksi Insentif</span>
-                  <strong class="mono">Rp6 Jt/hr</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between;">
-                  <span>Status Suspend</span>
-                  <strong style="color:#15803d;">0 Hari</strong>
-                </div>
-              </div>
+            <div class="sidebar-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="global-search" placeholder="Cari batch" oninput="handleSidebarSearch(this.value)" aria-label="Cari batch ketertelusuran" />
+              <span class="keycap">/</span>
+            </div>
 
-              <button type="button" onclick="openReportModal()" style="width:100%; border:1px solid var(--ink-black); background:#fff; padding:8px; border-radius:8px; font-family:var(--font-mono); font-size:0.68rem; font-weight:700; text-transform:uppercase; cursor:pointer;">
-                Unduh Laporan BGN &nearr;
+            <div class="sidebar-group-label">Navigasi</div>
+            <div class="sidebar-list" role="tablist">
+              <button type="button" class="snav-item active" id="nav-ikhtisar" onclick="setAppView('ikhtisar')">
+                <svg class="snav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span class="snav-label">Ikhtisar &amp; sensor</span>
+              </button>
+
+              <button type="button" class="snav-item" id="nav-inspeksi" onclick="setAppView('inspeksi')">
+                <svg class="snav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span class="snav-label">Inspeksi lapangan</span>
+                <span class="snav-count" id="cnt-inspeksi">3</span>
+              </button>
+
+              <button type="button" class="snav-item" id="nav-ketertelusuran" onclick="setAppView('ketertelusuran')">
+                <svg class="snav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <span class="snav-label">Ketertelusuran limbah</span>
+                <span class="snav-count" id="cnt-batch">3</span>
+              </button>
+
+              <button type="button" class="snav-item" id="nav-laporan" onclick="setAppView('laporan')">
+                <svg class="snav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span class="snav-label">Laporan kepatuhan</span>
               </button>
             </div>
+
+            <div class="sidebar-group-label">Dapur pilot</div>
+            <div class="sidebar-list" id="sidebar-kitchen-list"></div>
+
+            <div class="sidebar-footer">
+              <div>Tim harus juara</div>
+              <div style="margin-top:4px;">STP UPN Veteran Jawa Timur</div>
+            </div>
+          </aside>
+
+          <!-- MAIN WORKSPACE -->
+          <div class="app-main">
+
+            <!-- VIEW 1: IKHTISAR & SENSOR -->
+            <div id="view-ikhtisar" class="app-view active">
+              <div class="main-topbar">
+                <div class="page-title-wrap">
+                  <h2 class="page-title" id="dash-kitchen-title">SPPG Sidoarjo — Waru 03</h2>
+                  <span class="page-period">Desember 2026</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <div class="segmented-control" role="group" aria-label="Uji skenario sensor">
+                    <button type="button" class="seg-option" id="seg-aman" onclick="simulateScenario('aman')">Pasca-kuras</button>
+                    <button type="button" class="seg-option active" id="seg-waspada" onclick="simulateScenario('waspada')">Waspada H-2</button>
+                    <button type="button" class="seg-option" id="seg-kritis" onclick="simulateScenario('kritis')">Ambang kritis</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="recordCurrentReading()">Rekam log uji</button>
+                </div>
+              </div>
+
+              <!-- 3 STAT CARDS WITH RENDERED HARDWARE SENSOR NODE IN CARD 1 -->
+              <div class="stats-row tabular">
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Ketebalan lapisan lemak</div>
+                    <div class="stat-figure" id="stat-fat-val">8,6 cm</div>
+                    <div class="stat-change" id="stat-fat-cmp">+0,6 cm vs ambang kuras 8,0 cm</div>
+                  </div>
+                  <div class="hw-sensor-object" aria-hidden="true">
+                    <div class="hw-top">
+                      <span class="hw-chip"></span>
+                      <span class="hw-led" id="hw-led-dot"></span>
+                    </div>
+                    <div>
+                      <div class="mono" style="font-size:10px; color:var(--text-muted);">12V DC · IP67</div>
+                      <div class="hw-serial" id="hw-node-serial">DS-IOT-SDA03</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Kualitas saluran keluar IPAL</div>
+                    <div class="stat-figure" id="stat-ph-val">pH 6,4</div>
+                    <div class="stat-change" id="stat-ntu-cmp">44 NTU · rentang baku mutu 6,0–9,0</div>
+                  </div>
+                </div>
+
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Proteksi insentif operasional</div>
+                    <div class="stat-figure">Rp6.000.000</div>
+                    <div class="stat-change"><span class="change-pos">0 hari suspend</span> vs 372 kasus Jatim</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MAIN CHART (2/3) + NARROW PARAMETER GAUGE LIST (1/3) -->
+              <div class="data-split tabular">
+                <div class="data-card">
+                  <div class="card-head">
+                    <div>
+                      <div class="card-title">Akumulasi lapisan lemak grease trap (14 hari)</div>
+                      <div class="card-meta" id="chart-subtitle">Pengurasan otomatis dijadwalkan saat kurva menyentuh 8,0 cm</div>
+                    </div>
+                    <span class="tag-quiet tag-warn" id="dash-status-tag">Waspada H-2</span>
+                  </div>
+                  <div id="main-chart-container"></div>
+                </div>
+
+                <div class="data-card">
+                  <div class="card-head">
+                    <div>
+                      <div class="card-title">Parameter baku mutu efluen</div>
+                      <div class="card-meta">Kepmen LH No. 2760/2026</div>
+                    </div>
+                  </div>
+                  <div class="gauge-list" id="baku-mutu-gauges"></div>
+
+                  <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-hairline); display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                    <span style="color:var(--text-secondary);" id="next-route-text">Rute kuras: Besok 15.30 WIB</span>
+                    <button type="button" class="nav-quiet-link" style="padding:0; color:var(--accent);" onclick="setAppView('inspeksi')">Catat kuras &rarr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SENSOR TEST LOG TABLE -->
+              <div class="data-card" style="margin-top:16px;">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Log pembacaan modul sensor</div>
+                    <div class="card-meta">Dokumentasi pengujian komponen peringatan dini skala purwarupa</div>
+                  </div>
+                </div>
+                <div class="clean-table-wrap">
+                  <table class="clean-table tabular">
+                    <thead>
+                      <tr>
+                        <th>Waktu</th>
+                        <th>Perangkat</th>
+                        <th>Unit dapur</th>
+                        <th>Lapisan lemak</th>
+                        <th>pH outlet</th>
+                        <th>Kekeruhan</th>
+                        <th>Tindakan sistem</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sensor-log-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 2: INSPEKSI LAPANGAN & K3 -->
+            <div id="view-inspeksi" class="app-view">
+              <div class="main-topbar">
+                <div class="page-title-wrap">
+                  <h2 class="page-title">Inspeksi grease trap dan K3</h2>
+                  <span class="page-period" id="insp-kitchen-sub">SPPG Sidoarjo — Waru 03</span>
+                </div>
+              </div>
+
+              <div class="data-card" style="margin-bottom:16px;">
+                <form id="form-inspeksi" onsubmit="handleInspectionSubmit(event)">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="fi-time">Waktu kunjungan (di luar jam masak)</label>
+                      <input type="datetime-local" id="fi-time" class="input-box" required />
+                    </div>
+                    <div class="field">
+                      <label for="fi-crew">Personel lapangan (minimal 2 orang)</label>
+                      <input type="text" id="fi-crew" class="input-box" value="Rizky Pratama, Hendra Wijaya" required />
+                    </div>
+                    <div class="field">
+                      <label for="fi-ipal">Kondisi 5 titik bak IPAL</label>
+                      <select id="fi-ipal" class="input-box">
+                        <option value="Aliran lancar, saringan bersih">Aliran lancar, saringan bersih</option>
+                        <option value="Sedimen bak ekualisasi diangkat">Sedimen bak ekualisasi diangkat</option>
+                        <option value="Kalibrasi ulang probe sensor outlet">Kalibrasi ulang probe sensor outlet</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="fi-fat-after">Ketebalan lemak sesudah kuras (cm)</label>
+                      <input type="number" id="fi-fat-after" step="0.1" min="0" max="10" value="0.8" class="input-box" required />
+                    </div>
+                    <div class="field">
+                      <label for="fi-organic">Sisa pangan terpilah diangkut (kg)</label>
+                      <input type="number" id="fi-organic" step="0.5" min="0" value="26.5" class="input-box" required />
+                    </div>
+                    <div class="field">
+                      <label for="fi-uco">Minyak jelantah diambil (liter)</label>
+                      <input type="number" id="fi-uco" step="0.5" min="0" value="24.0" class="input-box" required />
+                    </div>
+                  </div>
+
+                  <div class="field" style="margin-bottom:16px;">
+                    <label>Checklist keselamatan kerja (protokol K3 BAB III)</label>
+                    <div class="k3-grid">
+                      <label class="k3-check"><input type="checkbox" checked required /><span>APD lengkap: sarung tangan karet panjang, masker, sepatu bot anti-selip, pelindung mata</span></label>
+                      <label class="k3-check"><input type="checkbox" checked required /><span>Pekerjaan bak IPAL dilakukan dua personel di luar jam produksi makanan</span></label>
+                      <label class="k3-check"><input type="checkbox" checked required /><span>Rumah kedap air modul sensor tegangan rendah (5–12V DC) diperiksa aman</span></label>
+                      <label class="k3-check"><input type="checkbox" checked required /><span>Sisa pangan diangkut wadah tertutup hari yang sama ke pengolah terdaftar</span></label>
+                    </div>
+                  </div>
+
+                  <div class="field" style="margin-bottom:20px;">
+                    <label for="fi-note">Catatan lapangan</label>
+                    <textarea id="fi-note" class="input-box">Kompartemen grease trap 1–3 dikuras bersih, wadah sisa pangan diserahkan ke pembudidaya maggot dan jelantah ke pengumpul berizin</textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">Simpan inspeksi dan terbitkan batch</button>
+                </form>
+              </div>
+
+              <div class="data-card">
+                <div class="card-head">
+                  <div class="card-title">Riwayat perawatan terjadwal</div>
+                </div>
+                <div class="clean-table-wrap">
+                  <table class="clean-table tabular">
+                    <thead>
+                      <tr>
+                        <th>Waktu</th>
+                        <th>Unit dapur</th>
+                        <th>Personel</th>
+                        <th>Lemak (sebelum &rarr; sesudah)</th>
+                        <th>Volume terangkut</th>
+                        <th>Kondisi IPAL</th>
+                      </tr>
+                    </thead>
+                    <tbody id="inspection-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: KETERTELUSURAN LIMBAH -->
+            <div id="view-ketertelusuran" class="app-view">
+              <div class="main-topbar">
+                <div class="page-title-wrap">
+                  <h2 class="page-title">Ketertelusuran limbah</h2>
+                  <span class="page-period">Rantai pakan maggot &amp; biofuel</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadLedgerCsv()">Unduh CSV</button>
+              </div>
+
+              <div class="stats-row tabular">
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Sisa pangan tersalurkan</div>
+                    <div class="stat-figure" id="ledger-sum-org">82,5 kg</div>
+                    <div class="stat-change">100% dialihkan dari TPA ke pembudidaya maggot</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Minyak jelantah tersalurkan</div>
+                    <div class="stat-figure" id="ledger-sum-uco">73,5 L</div>
+                    <div class="stat-change">Diserahkan ke pengumpul biofuel berizin</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Nilai jelantah tercatat</div>
+                    <div class="stat-figure" id="ledger-sum-rp">Rp514.500</div>
+                    <div class="stat-change">Dihitung pada harga acuan BGN Rp7.000/liter</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="data-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Buku besar asal-usul bahan (chain of custody)</div>
+                    <div class="card-meta">Catatan waktu, dapur asal, dan penyalur hilir per pengiriman</div>
+                  </div>
+                </div>
+                <div class="clean-table-wrap">
+                  <table class="clean-table tabular">
+                    <thead>
+                      <tr>
+                        <th>Kode batch</th>
+                        <th>Waktu serah-terima</th>
+                        <th>Dapur asal</th>
+                        <th>Sisa pangan &rarr; pembudidaya maggot</th>
+                        <th>Jelantah &rarr; pengumpul biofuel</th>
+                        <th>Nilai jelantah</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledger-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 4: LAPORAN KEPATUHAN BGN (PRINTABLE A4) -->
+            <div id="view-laporan" class="app-view">
+              <div class="main-topbar no-print">
+                <div class="page-title-wrap">
+                  <h2 class="page-title">Laporan kepatuhan otomatis</h2>
+                  <span class="page-period">Peraturan BGN No. 1/2026</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Cetak / simpan PDF A4</button>
+              </div>
+
+              <div class="data-card tabular">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--border-strong); flex-wrap:wrap;">
+                  <div>
+                    <div class="card-meta" style="margin-bottom:4px;">Dokumen pelaporan berkala SPPG kepada Pemerintah Daerah dan Badan Gizi Nasional</div>
+                    <h3 style="font-size:20px; font-weight:500;">Laporan pengelolaan sisa pangan, sampah, dan air limbah domestik</h3>
+                  </div>
+                  <span class="tag-quiet tag-ok" id="rep-badge">Terverifikasi sistem</span>
+                </div>
+
+                <div id="rep-identity-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px 24px; padding:16px; background:var(--bg-deep); border-radius:var(--r-control); margin-bottom:24px; font-size:13px;"></div>
+
+                <div class="card-title" style="margin-bottom:8px;">Evaluasi kualitas efluen IPAL dan perawatan grease trap</div>
+                <div class="clean-table-wrap" style="margin-bottom:24px;">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Baku mutu acuan</th>
+                        <th>Hasil pantauan / uji lab</th>
+                        <th>Metode verifikasi</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rep-param-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="card-title" style="margin-bottom:8px;">Rekapitulasi penyaluran sisa pangan dan minyak jelantah</div>
+                <div class="clean-table-wrap">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Aliran limbah</th>
+                        <th>Volume tercatat</th>
+                        <th>Mitra penerima hilir</th>
+                        <th>Referensi batch</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rep-waste-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
           </div>
-
-          <!-- CENTER DEVICE: LIVE WEB CONTROL & BIRKAR SCHEMATIC -->
-          <div class="browser-window">
-            <div class="browser-chrome">
-              <div class="chrome-dots"><span></span><span></span><span></span></div>
-              <div class="chrome-url">
-                <span style="color:#10b981;">&#9679;</span>
-                <span>app.dapursirkular.id/telemetry-sppg</span>
-              </div>
-              <span class="mono" style="font-size:0.66rem; color:var(--ink-muted);" id="hero-node-id">DS-IOT-SDA03</span>
-            </div>
-
-            <div class="browser-body">
-              <div class="b-top-controls">
-                <select id="hero-sppg-select" class="b-select" onchange="selectKitchen(this.value)"></select>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" onclick="triggerSensorSim(1.5, 7.3, 15)" style="border:1px solid var(--rule-strong); background:#fff; padding:5px 9px; border-radius:6px; font-family:var(--font-mono); font-size:0.66rem; cursor:pointer;">Aman</button>
-                  <button type="button" onclick="triggerSensorSim(8.6, 6.4, 44)" style="border:1px solid var(--rule-strong); background:#fff; padding:5px 9px; border-radius:6px; font-family:var(--font-mono); font-size:0.66rem; cursor:pointer;">Waspada</button>
-                  <button type="button" onclick="triggerSensorSim(10.8, 5.7, 65)" style="border:1px solid var(--rule-strong); background:#fff; padding:5px 9px; border-radius:6px; font-family:var(--font-mono); font-size:0.66rem; cursor:pointer;">Kritis</button>
-                </div>
-              </div>
-
-              <div class="b-kpis-3">
-                <div class="b-kpi">
-                  <div class="b-kpi-lbl">Lapisan Lemak</div>
-                  <div class="b-kpi-val mono" id="hero-fat-val">8,6 cm</div>
-                </div>
-                <div class="b-kpi">
-                  <div class="b-kpi-lbl">pH Outlet IPAL</div>
-                  <div class="b-kpi-val mono" id="hero-ph-val">6,4</div>
-                </div>
-                <div class="b-kpi">
-                  <div class="b-kpi-lbl">Kekeruhan Efluen</div>
-                  <div class="b-kpi-val mono" id="hero-ntu-val">44 NTU</div>
-                </div>
-              </div>
-
-              <!-- BIRKAR-STYLE OPTICAL CALLOUT SCHEMATIC (A, B, C LEADER LINES) -->
-              <div id="hero-schematic-svg"></div>
-            </div>
-          </div>
-
-          <!-- RIGHT DEVICE: TEKNISI LAPANGAN K3 VIEW -->
-          <div class="role-phone">
-            <div class="rp-bar">
-              <span>Teknisi Rute K3</span>
-              <span class="mono" style="color:var(--mint-vivid);">APD &#10003;</span>
-            </div>
-            <div class="rp-body">
-              <div style="font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; color:var(--ink-muted); margin-bottom:6px;">
-                Quick Log Kuras &amp; Angkut
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-                <div style="background:var(--canvas-stone); padding:6px 8px; border-radius:8px;">
-                  <span style="font-size:0.62rem; color:var(--ink-muted); display:block;">Sisa Pangan</span>
-                  <strong class="mono">26,5 kg</strong>
-                </div>
-                <div style="background:var(--canvas-stone); padding:6px 8px; border-radius:8px;">
-                  <span style="font-size:0.62rem; color:var(--ink-muted); display:block;">Jelantah</span>
-                  <strong class="mono">24,0 L</strong>
-                </div>
-              </div>
-              <div style="font-size:0.7rem; color:var(--ink-body); background:#f0fdf6; border:1px solid #bbf7d0; border-radius:8px; padding:7px 9px; margin-bottom:10px;">
-                &#10003; 2 Personel &bull; Luar Jam Masak<br />
-                &#10003; Salur Maggot &amp; Biofuel Berizin
-              </div>
-              <button type="button" onclick="quickCompleteCleanFromStage()" style="width:100%; border:none; background:var(--mint-vivid); color:var(--void-black); padding:9px; border-radius:8px; font-family:var(--font-mono); font-size:0.68rem; font-weight:800; text-transform:uppercase; cursor:pointer;">
-                &#10003; Selesai Kuras &amp; Batch
-              </button>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- REGULASI & EKOSISTEM PENDUKUNG STRIP (TASA "AS SEEN ON" PLACEMENT) -->
-    <div class="proof-strip container">
-      <div class="proof-kicker">Diselaraskan dengan Regulasi Nasional &amp; Ekosistem Hilirisasi</div>
-      <div class="proof-badges">
-        <span><strong class="mono">[01]</strong> Peraturan BGN No. 1/2026</span>
-        <span><strong class="mono">[02]</strong> Kepmen LH No. 2760/2026</span>
-        <span><strong class="mono">[03]</strong> STP UPN &ldquo;Veteran&rdquo; Jawa Timur</span>
-        <span><strong class="mono">[04]</strong> Sasaran Validasi: PT Citra Melati Alam Prima</span>
+    <!-- SECTION: MASALAH LAPANGAN (VERIFIED PROPOSAL DATA ONLY) -->
+    <section id="masalah" class="page-section">
+      <div class="section-split-head">
+        <div>
+          <div class="section-label">Latar belakang lapangan</div>
+          <h2 class="section-heading">Kewajiban limbah yang menghentikan ratusan dapur</h2>
+        </div>
+        <p class="section-prose">
+          Pada Juni 2026 sudah 27.820 SPPG beroperasi secara nasional menuju target 82,9 juta penerima manfaat. Peraturan BGN Nomor 1 Tahun 2026 mewajibkan pengelolaan sisa pangan, sampah, dan pemantauan air limbah tiga bulan sekali, namun staf dapur tidak memiliki waktu maupun layanan teknis pendukung.
+        </p>
       </div>
+
+      <div class="facts-layout tabular">
+        <div class="fact-block">
+          <div>
+            <div class="fact-number">372 SPPG</div>
+            <p class="fact-desc" style="margin-top:12px;">
+              Dapur di Jawa Timur (dari sekitar 4.400 SPPG) yang pernah dihentikan sementara akibat syarat SLHS dan IPAL belum terpenuhi, termasuk 27 di Sampang dan 12 di Lamongan
+            </p>
+          </div>
+          <div class="fact-source">Pemberitaan daerah &amp; evaluasi BGN 2026</div>
+        </div>
+
+        <div class="fact-block">
+          <div>
+            <div class="fact-number">Rp6.000.000</div>
+            <p class="fact-desc" style="margin-top:12px;">
+              Insentif harian yang hilang bagi mitra pengelola untuk setiap hari dapur berhenti beroperasi akibat skema no service no pay
+            </p>
+          </div>
+          <div class="fact-source">Ketentuan insentif operasional BGN</div>
+        </div>
+
+        <div class="fact-block">
+          <div>
+            <div class="fact-number">1 dari 5</div>
+            <p class="fact-desc" style="margin-top:12px;">
+              Parameter efluen yang memenuhi baku mutu pada kajian evaluasi IPAL SPPG ketika pengurasan grease trap tidak dijadwalkan rutin
+            </p>
+          </div>
+          <div class="fact-source">Evaluasi IPAL SPPG Labuhan Ratu Raya, 2026</div>
+        </div>
+
+        <div class="fact-block">
+          <div>
+            <div class="fact-number">20–30 kg</div>
+            <p class="fact-desc" style="margin-top:12px;">
+              Timbulan sampah organik harian per SPPG yang berpotensi membebani TPA bila tidak terhubung ke pembudidaya maggot
+            </p>
+          </div>
+          <div class="fact-source">Data DLH Kota Bandung, 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: PROYEKSI DAMPAK SIRKULAR & KALKULATOR -->
+    <section id="kalkulator" class="page-section">
+      <div class="section-split-head">
+        <div>
+          <div class="section-label">Dampak ekonomi sirkular</div>
+          <h2 class="section-heading">Nilai ekonomi dari limbah dapur yang terkelola</h2>
+        </div>
+        <p class="section-prose">
+          Layanan dipasang pada grease trap dan IPAL yang sudah ada tanpa biaya pembangunan baru (Rp18–70 juta). Perhitungan memakai dasar 22 hari operasi per bulan, pernyataan BGN 550 liter jelantah per SPPG per bulan pada harga Rp7.000 per liter, dan asumsi langganan Rp2.000.000 per bulan.
+        </p>
+      </div>
+
+      <div class="calc-split tabular">
+        <div class="data-card">
+          <div class="slider-field">
+            <div class="slider-head">
+              <span>Jumlah SPPG dilayani</span>
+              <span id="c-sppg-val">100 dapur</span>
+            </div>
+            <input type="range" id="c-sppg-in" min="3" max="400" value="100" oninput="recalcImpact()" aria-label="Jumlah SPPG dilayani" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <span>Timbulan sisa pangan per dapur</span>
+              <span id="c-org-val">25 kg/hari</span>
+            </div>
+            <input type="range" id="c-org-in" min="20" max="30" value="25" oninput="recalcImpact()" aria-label="Timbulan sisa pangan per hari" />
+          </div>
+
+          <div class="slider-field" style="margin-bottom:0;">
+            <div class="slider-head">
+              <span>Hari penghentian operasi yang dicegah</span>
+              <span id="c-day-val">1 hari/bulan</span>
+            </div>
+            <input type="range" id="c-day-in" min="1" max="5" value="1" oninput="recalcImpact()" aria-label="Hari suspend yang dicegah" />
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="calc-stat wide">
+            <div class="stat-label">Insentif operasional SPPG yang terlindungi</div>
+            <div class="stat-figure" id="co-incentive">Rp600.000.000 / bln</div>
+            <div class="stat-change" id="co-sub-note">Asumsi biaya langganan total Rp200.000.000/bulan (Rp2.000.000 per dapur)</div>
+          </div>
+
+          <div class="calc-stat">
+            <div class="stat-label">Sisa organik dialihkan dari TPA</div>
+            <div class="stat-figure" id="co-organic">55,0 ton / bln</div>
+            <div class="stat-change">Disalurkan ke pembudidaya maggot pakan ternak</div>
+          </div>
+
+          <div class="calc-stat">
+            <div class="stat-label">Potensi nilai minyak jelantah</div>
+            <div class="stat-figure" id="co-uco">Rp385.000.000 / bln</div>
+            <div class="stat-change" id="co-uco-vol">55.000 liter/bulan pada harga Rp7.000/liter</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: PERBANDINGAN PENYEDIA -->
+    <section id="perbandingan" class="page-section">
+      <div class="section-split-head">
+        <div>
+          <div class="section-label">Posisi layanan</div>
+          <h2 class="section-heading">Satu mitra untuk kepatuhan dan penyaluran limbah</h2>
+        </div>
+        <p class="section-prose">
+          Sekitar 4.400 SPPG di Jawa Timur terikat kewajiban yang sama, namun layanan yang tersedia saat ini masih terpecah antara jasa sedot panggilan, pengepul jelantah lepas, dan kontraktor konstruksi IPAL.
+        </p>
+      </div>
+
+      <div class="data-card">
+        <div class="clean-table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Alternatif penanganan</th>
+                <th>Peringatan dini sensor</th>
+                <th>Perawatan grease trap terjadwal</th>
+                <th>Penyaluran sisa pangan &amp; jelantah</th>
+                <th>Laporan otomatis BGN &amp; Pemda</th>
+                <th>Catatan lapangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jasa sedot lemak panggilan</strong></td>
+                <td>Tidak ada</td>
+                <td>Panggilan saat penuh</td>
+                <td>Tidak tercakup</td>
+                <td>Tidak ada</td>
+                <td>Baru dipanggil setelah mampet atau dikeluhkan warga</td>
+              </tr>
+              <tr>
+                <td><strong>Pengepul minyak jelantah lepas</strong></td>
+                <td>Tidak ada</td>
+                <td>Tidak tercakup</td>
+                <td>Hanya jelantah</td>
+                <td>Tidak ada</td>
+                <td>Sisa pangan 20–30 kg/hari dan air limbah tetap tidak tertangani</td>
+              </tr>
+              <tr>
+                <td><strong>Pembangunan IPAL baru</strong></td>
+                <td>Tidak ada</td>
+                <td>Tidak termasuk</td>
+                <td>Tidak tercakup</td>
+                <td>Tidak ada</td>
+                <td>Biaya awal Rp18–70 juta dan tetap gagal baku mutu tanpa kuras rutin</td>
+              </tr>
+              <tr>
+                <td><strong>Penanganan mandiri staf dapur</strong></td>
+                <td>Tidak ada</td>
+                <td>Tidak terjadwal</td>
+                <td>Tidak tetap</td>
+                <td>Disusun manual</td>
+                <td>Menambah beban staf masak dan rawan sanksi penghentian operasi</td>
+              </tr>
+              <tr class="selected-row">
+                <td><strong>DapurSirkular</strong></td>
+                <td><span class="tag-quiet tag-ok">Sensor 12V</span></td>
+                <td><span class="tag-quiet tag-ok">Rute kawasan</span></td>
+                <td><span class="tag-quiet tag-ok">Maggot &amp; biofuel</span></td>
+                <td><span class="tag-quiet tag-ok">Otomatis</span></td>
+                <td>Menumpang fasilitas yang sudah ada dengan satu kontrak bulanan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: BUSINESS MODEL CANVAS & KELAYAKAN JUJUR -->
+    <section id="model-bisnis" class="page-section" style="border-bottom:none;">
+      <div class="section-split-head">
+        <div>
+          <div class="section-label">Model bisnis &amp; peta jalan hilirisasi</div>
+          <h2 class="section-heading">Business Model Canvas</h2>
+        </div>
+        <p class="section-prose">
+          Dimulai dari pilot di 3 SPPG Jawa Timur pada Bulan 3–4 pendampingan menuju perluasan ke 30 dapur di Surabaya Raya serta segmen hotel, restoran, katering, rumah sakit, dan pesantren.
+        </p>
+      </div>
+
+      <div class="bmc-grid">
+        <div class="bmc-cell bmc-kp">
+          <div class="bmc-title">Key partners</div>
+          <ul class="bmc-list">
+            <li>Mitra pengelola SPPG dan Satgas MBG daerah</li>
+            <li>Pembudidaya maggot dan pengumpul jelantah berizin</li>
+            <li>Laboratorium uji, PT Citra Melati Alam Prima, Inkubator STP UPNVJT</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-ka">
+          <div class="bmc-title">Key activities</div>
+          <ul class="bmc-list">
+            <li>Perawatan grease trap dan IPAL terjadwal</li>
+            <li>Pengangkutan dan penyaluran sisa pangan, jelantah, lemak</li>
+            <li>Pemantauan sensor dan pelaporan kepatuhan</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-kr">
+          <div class="bmc-title">Key resources</div>
+          <ul class="bmc-list">
+            <li>Tim operasi lapangan ber-APD K3 dan armada angkut</li>
+            <li>Modul sensor 5–12V DC dan dasbor ketertelusuran</li>
+            <li>Jaringan pengolah limbah mitra</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell highlight-cell bmc-vp">
+          <div class="bmc-title" style="color:var(--accent);">Value propositions</div>
+          <ul class="bmc-list" style="color:var(--text-primary);">
+            <li>Dapur patuh aturan limbah tanpa menambah beban staf, biaya di bawah kerugian satu hari suspend</li>
+            <li>Peringatan dini sebelum inspeksi atau keluhan warga</li>
+            <li>Laporan otomatis dan limbah yang menjadi pakan serta biofuel</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-cr">
+          <div class="bmc-title">Customer relationships</div>
+          <ul class="bmc-list">
+            <li>Kontrak langganan bulanan dengan kunjungan terjadwal</li>
+            <li>Dasbor dan laporan berkala untuk mitra dan kepala SPPG</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-ch">
+          <div class="bmc-title">Channels</div>
+          <ul class="bmc-list">
+            <li>Satgas MBG dan koordinator wilayah SPPG</li>
+            <li>Penjualan langsung B2B ke mitra pengelola</li>
+            <li>Demo Day &amp; Business Matching Sustainable Industry Hack 2026</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-cs">
+          <div class="bmc-title">Customer segments</div>
+          <ul class="bmc-list">
+            <li>Segmen utama: mitra pengelola SPPG di Surabaya, Sidoarjo, Gresik</li>
+            <li>Segmen sekunder: dapur hotel, restoran, katering, rumah sakit, pesantren</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-cost">
+          <div class="bmc-title">Cost structure</div>
+          <ul class="bmc-list">
+            <li>Tenaga lapangan dan transportasi rute bersama [menunggu survei pilot]</li>
+            <li>Perakitan sensor, server dasbor, dan uji laboratorium triwulan [menunggu survei pilot]</li>
+            <li>Operasional tim, perizinan pengumpul mitra, dan konsultasi Sentra HKI STP</li>
+          </ul>
+        </div>
+
+        <div class="bmc-cell bmc-rev">
+          <div class="bmc-title">Revenue streams</div>
+          <ul class="bmc-list">
+            <li>Langganan layanan dengan asumsi Rp2.000.000 per dapur per bulan (100 dapur = Rp2,4 miliar/tahun; potensi Jawa Timur ~Rp96 miliar/tahun)</li>
+            <li>Bagi hasil penjualan jelantah, lemak, dan maggot [proporsi divalidasi saat wawancara mitra]</li>
+            <li>Biaya pemasangan awal dan paket uji efluen tambahan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUIET FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <div style="color:var(--text-primary); font-weight:500; margin-bottom:6px;">DapurSirkular · Sustainable Industry Hack 2026</div>
+      <div>Tim harus juara — Ketua Tim: Mahdi Farras Madani (S1 Manajemen Bisnis, Institut Teknologi Sepuluh Nopember)</div>
+      <div style="margin-top:4px;">Sasaran validasi: PT Citra Melati Alam Prima &amp; pengelola SPPG Surabaya, Sidoarjo, Gresik</div>
     </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 01: DESCYCLE VIVID GREEN PROBLEM MODULE WITH GIANT NUMERALS      -->
-  <!-- ======================================================================= -->
-  <div id="urgensi" class="module-wrap hide-in-app-mode">
-    <section class="module module-green tabular">
-      <div class="sec-index-row">
-        <span>01 &mdash; Urgensi Lapangan &amp; Krisis Kepatuhan</span>
-        <span>Jawa Timur &bull; 2026</span>
+    <div style="text-align:right;">
+      <div class="footer-links" style="margin-bottom:8px;">
+        <a href="#purwarupa">Dasbor purwarupa</a>
+        <a href="#kalkulator">Kalkulator sirkular</a>
+        <a href="#model-bisnis">Model bisnis</a>
       </div>
-
-      <div class="green-intro-split">
-        <h2 class="des-h2">
-          Skala ekspansi dapur MBG melampaui kesiapan pengelolaan limbah di lapangan.
-        </h2>
-        <p style="font-size:1rem; line-height:1.65; max-width:540px;">
-          Program Makan Bergizi Gratis telah mengoperasikan <strong>27.820 SPPG nasional</strong> (~4.400 SPPG di Jawa Timur). Kewajiban sisa pangan, sampah, dan IPAL dalam Peraturan BGN Nomor 1 Tahun 2026 sulit dipenuhi staf dapur tanpa mitra teknis khusus, memicu keluhan bau selokan warga hingga penghentian operasional.
-        </p>
-      </div>
-
-      <div class="des-stat-row">
-        <div class="des-stat-caption">
-          <strong>Risiko Penghentian Operasional</strong>
-          Dapur SPPG di Jawa Timur yang pernah dihentikan sementara akibat kendala syarat SLHS dan IPAL (termasuk 27 di Sampang &amp; 12 di Lamongan).
-        </div>
-        <div class="des-stat-giant">372 SPPG</div>
-      </div>
-
-      <div class="des-stat-row">
-        <div class="des-stat-caption">
-          <strong>Skema No Service No Pay</strong>
-          Insentif harian yang hangus bagi mitra pengelola untuk setiap hari dapur berhenti beroperasi&mdash;3x lebih mahal dari langganan bulanan DapurSirkular.
-        </div>
-        <div class="des-stat-giant">Rp6 Jt/hr</div>
-      </div>
-
-      <div class="des-stat-row">
-        <div class="des-stat-caption">
-          <strong>Kegagalan IPAL Tanpa Perawatan</strong>
-          Hanya 1 dari 5 parameter efluen yang memenuhi baku mutu pada studi evaluasi IPAL SPPG akibat <em>grease trap</em> luput dikuras terjadwal.
-        </div>
-        <div class="des-stat-giant">1 dari 5</div>
-      </div>
-
-      <div class="des-stat-row" style="border-bottom:1px solid rgba(9,11,10,0.24);">
-        <div class="des-stat-caption">
-          <strong>Potensi Sirkular per 100 Dapur</strong>
-          Sisa pangan organik bulanan (20&ndash;30 kg/SPPG/hari) yang dapat dialihkan dari TPA ke pakan maggot BSF, di samping 55.000 L jelantah biofuel.
-        </div>
-        <div class="des-stat-giant">44&ndash;66 Ton</div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 02: TASA INTERACTIVE PILL-TAB FEATURE SHOWCASE (WHITE MODULE)    -->
-  <!-- ======================================================================= -->
-  <div id="sistem" class="module-wrap hide-in-app-mode">
-    <section class="module module-white">
-      <div class="sec-index-row">
-        <span>02 &mdash; Arsitektur Layanan Waste-to-Value</span>
-        <span>Plug-and-Play Fasilitas Eksisting</span>
-      </div>
-
-      <div class="tasa-feat-header">
-        <div class="mono" style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px;">
-          SATU LANGGANAN &bull; TIGA LAPISAN TERHUBUNG
-        </div>
-        <h2 class="two-tone-title">
-          <span class="accent">dapursirkular</span> architecture
-        </h2>
-      </div>
-
-      <div class="pill-tabs-bar" id="feature-pills-bar">
-        <button type="button" class="tasa-pill-tab active" onclick="selectArchitectureTab(0, this)">01 Sensor Peringatan Dini</button>
-        <button type="button" class="tasa-pill-tab" onclick="selectArchitectureTab(1, this)">02 Rute Bersama &amp; K3</button>
-        <button type="button" class="tasa-pill-tab" onclick="selectArchitectureTab(2, this)">03 Biokonversi Maggot BSF</button>
-        <button type="button" class="tasa-pill-tab" onclick="selectArchitectureTab(3, this)">04 Rantai Biofuel &amp; SAF</button>
-        <button type="button" class="tasa-pill-tab" onclick="selectArchitectureTab(4, this)">05 Laporan Otomatis BGN</button>
-      </div>
-
-      <div class="feat-showcase-box" id="feat-showcase-content"></div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 03: VOID BLACK 5-SCREEN MOBILE APP + LIVE CIRCULAR CALCULATOR    -->
-  <!-- ======================================================================= -->
-  <div id="simulator-live" class="module-wrap">
-    <section class="module module-black">
-      <div class="sec-index-row">
-        <span>03 &mdash; Purwarupa Aplikasi 5-Layar &amp; Kalkulator Sirkular (TKT 3)</span>
-        <span>Interaktif Penuh &bull; Real-Time State</span>
-      </div>
-
-      <div class="sim-and-calc-grid">
-
-        <!-- LEFT: FULL 5-SCREEN CLICKABLE MOBILE APP PROTOTYPE -->
-        <div>
-          <div class="phone-frame">
-            <div class="phone-statusbar">
-              <span class="mono">09:41</span>
-              <div class="phone-notch"></div>
-              <span class="mono">IoT &bull; 12V</span>
-            </div>
-
-            <div class="phone-viewport" id="phone-viewport">
-
-              <!-- SCREEN 1: KETERTELUSURAN & REGULASI -->
-              <div id="pscreen-discover" class="p-screen">
-                <div class="p-subhead">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <strong style="font-size:1.15rem;">Ketertelusuran</strong>
-                    <span class="mesh-pill"><span class="mesh-dot"></span> <span id="p-batch-count">3 Batch</span></span>
-                  </div>
-                  <input type="text" id="p-search" placeholder="Cari batch, maggot, biofuel, atau PerBGN..." oninput="renderPhoneCatalog()" style="width:100%; padding:8px 12px; border-radius:999px; border:none; font-size:0.76rem; outline:none;" />
-                </div>
-                <div style="padding:12px;" id="p-catalog-list" class="tabular"></div>
-              </div>
-
-              <!-- SCREEN 2: PETA RUTE BERSAMA -->
-              <div id="pscreen-map" class="p-screen">
-                <div class="p-subhead">
-                  <div class="mono" style="font-size:0.65rem; color:var(--mint-vivid);">KORIDOR SURABAYA &ndash; SIDOARJO &ndash; GRESIK</div>
-                  <strong style="font-size:1.05rem;">Peta Rute &amp; Offtaker Berizin</strong>
-                </div>
-                <div style="padding:12px;">
-                  <div style="background:#fff; border:1px solid var(--rule-light); border-radius:12px; padding:10px 12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                      <div style="font-size:0.68rem; color:var(--ink-muted);">Tujuan Rute Aktif</div>
-                      <strong style="font-size:0.8rem;" id="pmap-dest">SPPG Sidoarjo Waru 03</strong>
-                    </div>
-                    <span class="pill-status st-ok mono" id="pmap-dist">4,2 km</span>
-                  </div>
-
-                  <div style="border-radius:14px; overflow:hidden; border:1px solid var(--rule-light); position:relative;">
-                    <svg id="p-vector-map" viewBox="0 0 330 350" width="100%" height="350"></svg>
-                  </div>
-
-                  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px;">
-                    <button type="button" onclick="setMapFocus('SPPG')" style="padding:7px 4px; border-radius:8px; border:1px solid var(--rule-strong); background:#fff; font-size:0.68rem; font-weight:700; cursor:pointer;">SPPG</button>
-                    <button type="button" onclick="setMapFocus('MAGGOT')" style="padding:7px 4px; border-radius:8px; border:1px solid var(--rule-strong); background:#fff; font-size:0.68rem; font-weight:700; cursor:pointer;">Maggot</button>
-                    <button type="button" onclick="setMapFocus('BIOFUEL')" style="padding:7px 4px; border-radius:8px; border:1px solid var(--rule-strong); background:#fff; font-size:0.68rem; font-weight:700; cursor:pointer;">Biofuel</button>
-                    <button type="button" onclick="setMapFocus('LAB')" style="padding:7px 4px; border-radius:8px; border:1px solid var(--rule-strong); background:#fff; font-size:0.68rem; font-weight:700; cursor:pointer;">Lab Uji</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SCREEN 3 (DEFAULT): HOME SENSOR MONITORING -->
-              <div id="pscreen-home" class="p-screen active">
-                <div id="p-home-bg" class="home-atmos tabular">
-                  <div class="p-top-row">
-                    <select id="p-sppg-sel" class="p-loc-select" onchange="selectKitchen(this.value)"></select>
-                    <span class="mesh-pill"><span class="mesh-dot"></span> LIVE</span>
-                  </div>
-
-                  <div style="text-align:center; margin:14px 0 10px;">
-                    <div class="mono" style="font-size:0.66rem; letter-spacing:0.1em; opacity:0.75;">KETEBALAN LEMAK GREASE TRAP</div>
-                    <div id="p-home-fat" class="mono" style="font-size:3.1rem; font-weight:800; line-height:1.05; margin:4px 0;">8,6 cm</div>
-                    <div id="p-home-status" style="font-size:0.92rem; font-weight:700; color:var(--mint-vivid);">Waspada &bull; Jadwal Kuras H-2</div>
-                    <div style="display:flex; justify-content:center; gap:8px; margin-top:10px;" class="mono">
-                      <span style="background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:99px; font-size:0.7rem;" id="p-home-ph">pH: 6,4</span>
-                      <span style="background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:99px; font-size:0.7rem;" id="p-home-ntu">44 NTU</span>
-                    </div>
-                  </div>
-
-                  <div class="forecast-strip">
-                    <div class="mono" style="display:flex; justify-content:space-between; font-size:0.63rem; opacity:0.75;">
-                      <span>PROYEKSI 4 HARI</span>
-                      <span>AMBANG 8,0 CM</span>
-                    </div>
-                    <div id="p-forecast-grid" class="forecast-days mono"></div>
-                  </div>
-
-                  <div class="bgn-glass-card">
-                    <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:800; margin-bottom:5px;">
-                      <span>PERATURAN BGN NO. 1/2026</span>
-                      <span style="color:var(--mint-vivid);">Rp6 Jt/hr Aman</span>
-                    </div>
-                    <p id="p-bgn-desc" style="font-size:0.73rem; opacity:0.86; line-height:1.45; margin-bottom:10px;"></p>
-                    <div style="display:flex; gap:8px;">
-                      <button type="button" onclick="openPhoneBakuMutu()" style="background:#fff; color:#090b0a; border:none; padding:6px 12px; border-radius:6px; font-family:var(--font-mono); font-size:0.66rem; font-weight:800; cursor:pointer;">5 PARAMETER</button>
-                      <button type="button" onclick="switchPhoneTab('siaga')" style="background:transparent; color:var(--mint-vivid); border:1px solid var(--mint-vivid); padding:6px 12px; border-radius:6px; font-family:var(--font-mono); font-size:0.66rem; font-weight:700; cursor:pointer;">FORM KURAS &rarr;</button>
-                    </div>
-                  </div>
-
-                  <div class="sim-quick-strip">
-                    <button type="button" class="sim-chip" onclick="triggerSensorSim(1.5, 7.3, 15)">Aman 1,5cm</button>
-                    <button type="button" class="sim-chip" onclick="triggerSensorSim(8.6, 6.4, 44)">Waspada 8,6cm</button>
-                    <button type="button" class="sim-chip" onclick="triggerSensorSim(10.8, 5.7, 65)">Kritis 10,8cm</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SCREEN 4: FORM INSPEKSI K3 & KOORDINASI -->
-              <div id="pscreen-siaga" class="p-screen">
-                <div class="p-subhead">
-                  <div class="mono" style="font-size:0.65rem; color:var(--mint-vivid);">PROTOKOL K3 &bull; LUAR JAM PRODUKSI</div>
-                  <strong style="font-size:1.08rem;">Form Inspeksi &amp; Serah-Terima</strong>
-                </div>
-                <div style="padding:14px;">
-                  <div style="font-size:0.72rem; font-weight:700; color:var(--ink-muted);">Pilih Tindakan Lapangan</div>
-                  <div class="incident-grid-6">
-                    <button type="button" class="inc-tile selected" onclick="pickTile(this, 'Kuras Grease Trap')">&#129529;<br/>Grease Trap</button>
-                    <button type="button" class="inc-tile" onclick="pickTile(this, 'Inspeksi 5 Titik IPAL')">&#128167;<br/>Unit IPAL</button>
-                    <button type="button" class="inc-tile" onclick="pickTile(this, 'Angkut Sisa Pangan')">&#129382;<br/>Sisa Pangan</button>
-                    <button type="button" class="inc-tile" onclick="pickTile(this, 'Jemput Jelantah')">&#9981;<br/>Jelantah</button>
-                    <button type="button" class="inc-tile" onclick="pickTile(this, 'Kalibrasi Sensor 12V')">&#128225;<br/>Sensor IoT</button>
-                    <button type="button" class="inc-tile" onclick="pickTile(this, 'Sampel Uji Lab')">&#129514;<br/>Uji Lab</button>
-                  </div>
-
-                  <div style="background:#f0fdf6; border:1px solid #bbf7d0; border-radius:10px; padding:9px 11px; font-size:0.71rem; color:#14532d; margin-bottom:10px;">
-                    <strong>&#10003; Verifikasi Wajib K3:</strong> 2 personel, sarung tangan karet panjang, masker, sepatu anti-selip, sensor 5&ndash;12V DC kedap air.
-                  </div>
-
-                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;" class="tabular">
-                    <div style="background:#fff; border:1px solid var(--rule-strong); border-radius:8px; padding:6px;">
-                      <label style="font-size:0.6rem; color:var(--ink-muted); display:block;">Lemak Sisa (cm)</label>
-                      <input type="number" id="inp-fat" step="0.1" value="0.8" style="width:100%; border:none; font-family:var(--font-mono); font-weight:700; outline:none;" />
-                    </div>
-                    <div style="background:#fff; border:1px solid var(--rule-strong); border-radius:8px; padding:6px;">
-                      <label style="font-size:0.6rem; color:var(--ink-muted); display:block;">Pangan (kg)</label>
-                      <input type="number" id="inp-org" step="0.5" value="26.5" style="width:100%; border:none; font-family:var(--font-mono); font-weight:700; outline:none;" />
-                    </div>
-                    <div style="background:#fff; border:1px solid var(--rule-strong); border-radius:8px; padding:6px;">
-                      <label style="font-size:0.6rem; color:var(--ink-muted); display:block;">Jelantah (L)</label>
-                      <input type="number" id="inp-uco" step="0.5" value="24.0" style="width:100%; border:none; font-family:var(--font-mono); font-weight:700; outline:none;" />
-                    </div>
-                  </div>
-
-                  <textarea id="inp-note" rows="2" style="width:100%; border:1px solid var(--rule-strong); border-radius:8px; padding:8px; font-family:var(--font-body); font-size:0.74rem; margin-bottom:10px;">Grease trap 3 sekat dikuras bersih, sisa pangan & jelantah disalurkan dalam wadah tertutup.</textarea>
-
-                  <button type="button" onclick="submitInspection()" style="width:100%; border:none; background:var(--void-black); color:var(--mint-vivid); padding:12px; border-radius:10px; font-family:var(--font-mono); font-size:0.74rem; font-weight:800; text-transform:uppercase; cursor:pointer;">
-                    &#10003; Simpan &amp; Terbitkan Batch Baru
-                  </button>
-                </div>
-              </div>
-
-              <!-- SCREEN 5: PROFIL SPPG & SERTIFIKAT BGN -->
-              <div id="pscreen-profile" class="p-screen">
-                <div class="p-subhead">
-                  <div class="mono" style="font-size:0.65rem; color:var(--mint-vivid);">DOKUMEN AUDIT DIGITAL</div>
-                  <strong style="font-size:1.08rem;" id="p-prof-name">SPPG Sidoarjo Waru 03</strong>
-                </div>
-                <div style="padding:14px;" class="tabular">
-                  <div style="background:var(--void-black); color:#fff; border-radius:14px; padding:14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <div>
-                      <div class="mono" style="font-size:0.6rem; color:var(--mint-vivid);">PERATURAN BGN NO. 1/2026</div>
-                      <strong style="font-size:0.88rem;" id="p-prof-pic">Hj. Ratna Dewi Lestari</strong>
-                      <div class="mono" style="font-size:0.66rem; opacity:0.75;" id="p-prof-node">DS-IOT-SDA03</div>
-                    </div>
-                    <span class="pill-status st-ok" id="p-prof-badge">PATUH</span>
-                  </div>
-
-                  <div style="background:#fff; border:1px solid var(--rule-light); border-radius:12px; padding:12px; font-size:0.76rem; margin-bottom:12px;">
-                    <div style="margin-bottom:8px;"><strong>Uji Lab Triwulan (5 Parameter):</strong><br/><span id="p-prof-lab" class="mono" style="font-size:0.71rem; color:var(--ink-muted);"></span></div>
-                    <div style="margin-bottom:8px;"><strong>Mitra Hilir:</strong> BSF Agro Sirkular (Maggot) &amp; PT Hijau Energi Biofuel (Berizin)</div>
-                    <div><strong>Paket Layanan:</strong> Rp2.000.000/bln (Aktif)</div>
-                  </div>
-
-                  <button type="button" onclick="openReportModal()" style="width:100%; border:none; background:var(--mint-vivid); color:var(--void-black); padding:12px; border-radius:10px; font-family:var(--font-mono); font-size:0.74rem; font-weight:800; text-transform:uppercase; cursor:pointer;">
-                    Cetak Laporan Resmi BGN (A4 PDF) &nearr;
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- SLIDE-UP SHEET INSIDE PHONE -->
-            <div id="p-sheet-backdrop" class="phone-sheet-backdrop" onclick="if(event.target===this) closePhoneModal()">
-              <div class="phone-bottom-sheet">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                  <strong id="p-sheet-title" style="font-size:0.92rem;">Detail</strong>
-                  <button type="button" onclick="closePhoneModal()" style="border:none; background:var(--canvas-stone); width:28px; height:28px; border-radius:50%; font-weight:800; cursor:pointer;">&times;</button>
-                </div>
-                <div id="p-sheet-body" style="font-size:0.78rem; line-height:1.5;"></div>
-              </div>
-            </div>
-
-            <!-- 5-ICON BOTTOM DOCK -->
-            <nav class="phone-bottom-dock" aria-label="Navigasi Aplikasi">
-              <button type="button" class="bnav-btn" id="bnav-discover" onclick="switchPhoneTab('discover')"><span class="bnav-icon-wrap">&#128269;</span></button>
-              <button type="button" class="bnav-btn" id="bnav-map" onclick="switchPhoneTab('map')"><span class="bnav-icon-wrap">&#128506;</span></button>
-              <button type="button" class="bnav-btn active" id="bnav-home" onclick="switchPhoneTab('home')"><span class="bnav-icon-wrap">&#127968;</span></button>
-              <button type="button" class="bnav-btn" id="bnav-siaga" onclick="switchPhoneTab('siaga')"><span class="bnav-icon-wrap">&#128203;</span></button>
-              <button type="button" class="bnav-btn" id="bnav-profile" onclick="switchPhoneTab('profile')"><span class="bnav-icon-wrap">&#128100;</span></button>
-            </nav>
-          </div>
-        </div>
-
-        <!-- RIGHT: INTERACTIVE CIRCULAR ECONOMY & INCENTIVE PROTECTION CALCULATOR -->
-        <div class="void-calc-panel tabular">
-          <div class="mono" style="font-size:0.72rem; letter-spacing:0.1em; color:var(--mint-vivid); text-transform:uppercase; margin-bottom:8px;">
-            KALKULATOR KUANTITATIF EKONOMI SIRKULAR (BOBOT JURI 35%)
-          </div>
-          <h3 style="font-family:var(--font-sans); font-size:1.75rem; font-weight:600; margin-bottom:10px;">
-            Simulasi Proteksi Insentif &amp; Konversi Limbah SPPG
-          </h3>
-          <p style="font-size:0.9rem; color:var(--ink-on-dark-soft); margin-bottom:24px;">
-            Geser parameter di bawah ini (mengacu pada 22 hari operasi/bulan, harga acuan jelantah BGN Rp7.000/liter, dan tarif langganan Rp2 juta/dapur/bulan).
-          </p>
-
-          <div class="calc-slider-block">
-            <div class="calc-slider-head">
-              <span>Jumlah Dapur SPPG Dilayani</span>
-              <span class="calc-val-pill" id="lbl-c-sppg">100 SPPG</span>
-            </div>
-            <input type="range" id="rng-sppg" min="3" max="400" value="100" oninput="updateCircularCalc()" />
-          </div>
-
-          <div class="calc-slider-block">
-            <div class="calc-slider-head">
-              <span>Rata-rata Sisa Pangan per SPPG / Hari</span>
-              <span class="calc-val-pill" id="lbl-c-org">25 kg/hari</span>
-            </div>
-            <input type="range" id="rng-org" min="20" max="30" value="25" oninput="updateCircularCalc()" />
-          </div>
-
-          <div class="calc-slider-block">
-            <div class="calc-slider-head">
-              <span>Hari Risiko Suspend yang Dicegah / Bulan</span>
-              <span class="calc-val-pill" id="lbl-c-sus">2 hari</span>
-            </div>
-            <input type="range" id="rng-sus" min="1" max="7" value="2" oninput="updateCircularCalc()" />
-          </div>
-
-          <div class="void-metrics-grid">
-            <div class="void-metric-card primary">
-              <div class="mono" style="font-size:0.7rem; color:var(--mint-vivid); text-transform:uppercase;">Insentif Operasional SPPG Diselamatkan</div>
-              <div id="out-saved" style="font-family:var(--font-sans); font-size:2rem; font-weight:700; margin:4px 0;">Rp1.200.000.000 / bln</div>
-              <div id="out-ratio" style="font-size:0.8rem; color:var(--ink-on-dark-soft);">Total biaya langganan Rp200.000.000/bln (Rasio proteksi 6,0x lipat)</div>
-            </div>
-
-            <div class="void-metric-card">
-              <div class="mono" style="font-size:0.68rem; color:var(--ink-on-dark-soft); text-transform:uppercase;">Sisa Organik Dialihkan TPA</div>
-              <div id="out-ton" style="font-family:var(--font-sans); font-size:1.45rem; font-weight:700; margin:4px 0;">55,0 Ton / bln</div>
-              <div id="out-maggot" style="font-size:0.76rem; color:var(--mint-vivid);">~9,9 ton maggot &amp; 16,5 ton kasgot</div>
-            </div>
-
-            <div class="void-metric-card">
-              <div class="mono" style="font-size:0.68rem; color:var(--ink-on-dark-soft); text-transform:uppercase;">Nilai Jelantah Biofuel / SAF</div>
-              <div id="out-uco" style="font-family:var(--font-sans); font-size:1.45rem; font-weight:700; margin:4px 0;">Rp385,0 Jt / bln</div>
-              <div id="out-ucoltr" style="font-size:0.76rem; color:var(--ink-on-dark-soft);">55.000 Liter/bln @ Rp7.000/L</div>
-            </div>
-          </div>
-
-          <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="split-cta" onclick="toggleFocusApp(true)">
-              <span class="split-cta-label">Rekam Demo Layar Penuh HP</span>
-              <span class="split-cta-arrow">&rarr;</span>
-            </button>
-            <button type="button" class="nav-ghost-btn" onclick="openReportModal()">
-              Lihat Tabel Log Sensor TKT-3
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 04: BIRKAR SWISS MATRIX — COMPETITOR ANALYSIS                    -->
-  <!-- ======================================================================= -->
-  <div id="kompetitor" class="module-wrap hide-in-app-mode">
-    <section class="module module-white">
-      <div class="sec-index-row">
-        <span>04 &mdash; Analisis Kompetitor &amp; Posisi Pasar</span>
-        <span>Diferensiasi Layanan Terpadu</span>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
-        <h2 class="des-h2">Mengapa solusi terpisah gagal melindungi SPPG.</h2>
-        <p style="max-width:460px; font-size:0.92rem; color:var(--ink-muted);">
-          Belum ditemukan penyedia tunggal yang menyatukan perawatan IPAL, sensor peringatan dini, penyaluran limbah bernilai ekonomi, dan pelaporan BGN.
-        </p>
-      </div>
-
-      <div class="swiss-table-wrap">
-        <table class="swiss-table">
-          <thead>
-            <tr>
-              <th>Alternatif Solusi</th>
-              <th>Sensor IoT Dini</th>
-              <th>Kuras Grease Trap Rutin</th>
-              <th>Salur Pangan &amp; Jelantah</th>
-              <th>Laporan Otomatis BGN</th>
-              <th>Kelemahan Operasional Utama</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Jasa Sedot Lemak Konvensional</strong></td>
-              <td class="mono">&mdash;</td>
-              <td>Panggilan</td>
-              <td class="mono">&mdash;</td>
-              <td class="mono">&mdash;</td>
-              <td>Reaktif setelah selokan mampet/bau; tanpa jaminan kepatuhan efluen.</td>
-            </tr>
-            <tr>
-              <td><strong>Pengepul Jelantah Lepas</strong></td>
-              <td class="mono">&mdash;</td>
-              <td class="mono">&mdash;</td>
-              <td>Hanya Jelantah</td>
-              <td class="mono">&mdash;</td>
-              <td>Mengabaikan 20&ndash;30 kg/hari sisa pangan, lemak grease trap, dan IPAL.</td>
-            </tr>
-            <tr>
-              <td><strong>Kontraktor Bangun IPAL Baru</strong></td>
-              <td class="mono">&mdash;</td>
-              <td class="mono">&mdash;</td>
-              <td class="mono">&mdash;</td>
-              <td class="mono">&mdash;</td>
-              <td>CAPEX tinggi (Rp18&ndash;70 juta) &amp; tetap gagal baku mutu bila tak dikuras rutin.</td>
-            </tr>
-            <tr>
-              <td><strong>Dikelola Manual Staf Dapur</strong></td>
-              <td class="mono">&mdash;</td>
-              <td>Tidak Terjadwal</td>
-              <td class="mono">&mdash;</td>
-              <td>Manual</td>
-              <td>Staf fokus memasak ribuan porsi; rawan disuspend &amp; hilang Rp6 juta/hari.</td>
-            </tr>
-            <tr class="winner-row">
-              <td><strong>&#9733; DapurSirkular (All-in-One)</strong></td>
-              <td class="mono">&#10003; Aktif</td>
-              <td class="mono">&#10003; Terjadwal</td>
-              <td class="mono">&#10003; Maggot + SAF</td>
-              <td class="mono">&#10003; Otomatis</td>
-              <td>Menumpang fasilitas eksisting dapur; tarif &frac13; dari kerugian 1 hari suspend.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 05: BIRKAR ARCHITECTURAL CHECKERBOARD 9-BLOCK BMC                -->
-  <!-- ======================================================================= -->
-  <div id="bmc" class="module-wrap hide-in-app-mode">
-    <section class="module module-white">
-      <div class="sec-index-row">
-        <span>05 &mdash; Business Model Canvas (BMC v1)</span>
-        <span>BAB IV Proposal &bull; B2B Subscription + Waste Offtake</span>
-      </div>
-
-      <h2 class="des-h2" style="margin-bottom:28px;">
-        Arsitektur bisnis <span class="serif-italic">berkelanjutan.</span>
-      </h2>
-
-      <div class="bmc-swiss-grid">
-        <div class="bmc-box b-kp">
-          <span class="bmc-box-idx">01 / Key Partners</span>
-          <ul>
-            <li>Mitra pengelola SPPG (yayasan/badan usaha) &amp; Satgas MBG daerah.</li>
-            <li>Pembudidaya maggot BSF &amp; pengumpul jelantah biofuel berizin.</li>
-            <li>Laboratorium uji kualitas air terakreditasi.</li>
-            <li><strong>PT Citra Melati Alam Prima</strong> &amp; Inkubator STP UPNVJT.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-ka">
-          <span class="bmc-box-idx">02 / Key Activities</span>
-          <ul>
-            <li>Perawatan <em>grease trap</em> &amp; IPAL terjadwal di luar jam produksi.</li>
-            <li>Pengangkutan rute bersama sisa pangan, jelantah, &amp; lemak.</li>
-            <li>Pemantauan sensor &amp; pelaporan otomatis BGN/Pemda.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-kr">
-          <span class="bmc-box-idx">03 / Key Resources</span>
-          <ul>
-            <li>Tim operasi lapangan ber-APD K3 &amp; armada rute kawasan.</li>
-            <li>Modul sensor 5&ndash;12V DC IP67 &amp; platform ketertelusuran.</li>
-            <li>Jaringan mitra biokonversi &amp; biofuel berizin.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box mint-cell b-vp">
-          <span class="bmc-box-idx" style="opacity:0.9; font-weight:700;">04 / Value Propositions</span>
-          <ul>
-            <li><strong>Kepatuhan Tanpa Beban Staf:</strong> Patuh Peraturan BGN No. 1/2026 tanpa bangun IPAL baru, biaya di bawah kerugian 1 hari <em>suspend</em>.</li>
-            <li><strong>Peringatan Dini Berbasis Data:</strong> Deteksi sebelum inspeksi atau keluhan warga.</li>
-            <li><strong>Sirkularitas Terlacak:</strong> Limbah menjadi pakan maggot &amp; bahan baku biodiesel/bioavtur.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-cr">
-          <span class="bmc-box-idx">05 / Customer Relationships</span>
-          <ul>
-            <li>Kontrak langganan bulanan dengan jadwal kunjungan rutin.</li>
-            <li>Dasbor berbahasa Indonesia &amp; laporan berkala otomatis.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-ch">
-          <span class="bmc-box-idx">06 / Channels</span>
-          <ul>
-            <li>Satgas MBG &amp; koordinator wilayah SPPG.</li>
-            <li>Penjualan langsung B2B ke mitra pengelola.</li>
-            <li>Business Matching Sustainable Industry Hack 2026.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box dark-cell b-cs">
-          <span class="bmc-box-idx" style="color:var(--mint-vivid); opacity:1;">07 / Customer Segments</span>
-          <ul>
-            <li><strong>Early Adopter:</strong> Mitra pengelola SPPG di Surabaya, Sidoarjo, &amp; Gresik (~4.400 SPPG di Jatim).</li>
-            <li><strong>Pasar Lanjutan:</strong> Dapur hotel, restoran, katering, RS, &amp; pesantren.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-cost">
-          <span class="bmc-box-idx">08 / Cost Structure</span>
-          <ul>
-            <li>Tenaga operasi lapangan berprotokol K3 &amp; logistik rute angkut bersama.</li>
-            <li>Perakitan modul sensor IoT, server dasbor, &amp; uji laboratorium efluen triwulanan.</li>
-            <li>Operasional kemitraan, perizinan penyaluran, &amp; pengajuan HKI.</li>
-          </ul>
-        </div>
-
-        <div class="bmc-box b-rev">
-          <span class="bmc-box-idx">09 / Revenue Streams</span>
-          <ul>
-            <li><strong>Langganan Bulanan:</strong> Asumsi Rp2.000.000/dapur/bulan (100 dapur = Rp2,4 Miliar/tahun; potensi Jatim ~Rp96 Miliar/tahun).</li>
-            <li><strong>Bagi Hasil Waste-to-Value:</strong> Penyaluran jelantah (acuan Rp7.000/L; 100 SPPG = Rp385 juta/bulan) &amp; sisa organik pakan maggot.</li>
-            <li><strong>Biaya Instalasi &amp; Paket Uji Tambahan:</strong> Pemasangan awal modul sensor &amp; uji parameter ekstra.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODULE 06: FINANCIAL PROJECTION & HILIRISASI ROADMAP                    -->
-  <!-- ======================================================================= -->
-  <div id="finansial" class="module-wrap hide-in-app-mode">
-    <section class="module module-white tabular">
-      <div class="sec-index-row">
-        <span>06 &mdash; Proyeksi Finansial &amp; Peta Jalan Hilirisasi</span>
-        <span>Pilot 3 SPPG &rarr; Surabaya Raya &rarr; Jawa Timur</span>
-      </div>
-
-      <h2 class="des-h2" style="margin-bottom:24px;">Pertumbuhan terukur berbasis rute kawasan.</h2>
-
-      <div class="swiss-table-wrap">
-        <table class="swiss-table">
-          <thead>
-            <tr>
-              <th>Indikator Tahunan</th>
-              <th>2027 (Tahun 1 &bull; Surabaya Raya)</th>
-              <th>2028 (Tahun 2 &bull; Koridor Jatim)</th>
-              <th>2029 (Tahun 3 &bull; SPPG + HoReCa)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Unit Dapur Berlangganan Aktif</strong></td>
-              <td>35 Dapur (30 SPPG + 5 HoReCa)</td>
-              <td>120 Dapur</td>
-              <td>320 Dapur (~7,3% pasar Jatim)</td>
-            </tr>
-            <tr>
-              <td><strong>Pendapatan (Langganan + Bagi Hasil Hilir)</strong></td>
-              <td class="mono">Rp894,6 jt</td>
-              <td class="mono">Rp3,43 M</td>
-              <td class="mono">Rp9,18 M</td>
-            </tr>
-            <tr>
-              <td><strong>Biaya Operasi Lapangan, Sensor &amp; Uji Lab</strong></td>
-              <td class="mono">Rp768,2 jt</td>
-              <td class="mono">Rp2,31 M</td>
-              <td class="mono">Rp5,34 M</td>
-            </tr>
-            <tr class="winner-row">
-              <td><strong>Laba Bersih Operasional</strong></td>
-              <td class="mono">+Rp126,4 jt</td>
-              <td class="mono">+Rp1,12 M</td>
-              <td class="mono">+Rp3,84 M</td>
-            </tr>
-            <tr>
-              <td><strong>Sisa Organik Dialihkan dari TPA</strong></td>
-              <td class="mono">231 Ton / thn</td>
-              <td class="mono">792 Ton / thn</td>
-              <td class="mono">2.112 Ton / thn</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="fin-cards-3">
-        <div class="fin-highlight">
-          <div class="mono" style="font-size:0.7rem; color:var(--ink-muted); text-transform:uppercase;">Kebutuhan Modal Pilot &amp; Kerja</div>
-          <div class="num">Rp148,5 jt</div>
-          <div style="font-size:0.83rem; color:var(--ink-body); margin-top:4px;">Perakitan batch sensor 12V DC, peralatan kuras K3, &amp; operasi awal.</div>
-        </div>
-        <div class="fin-highlight">
-          <div class="mono" style="font-size:0.7rem; color:var(--ink-muted); text-transform:uppercase;">Titik Impas (Break-Even Point)</div>
-          <div class="num">18 Dapur</div>
-          <div style="font-size:0.83rem; color:var(--ink-body); margin-top:4px;">Efisiensi tinggi berkat rute angkut &amp; kuras bersama dalam satu kawasan.</div>
-        </div>
-        <div class="fin-highlight">
-          <div class="mono" style="font-size:0.7rem; color:var(--ink-muted); text-transform:uppercase;">Estimasi Payback Period</div>
-          <div class="num">14,5 Bulan</div>
-          <div style="font-size:0.83rem; color:var(--ink-body); margin-top:4px;">Didukung pendapatan berulang (MRR) + bagi hasil komoditas jelantah.</div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- DESCYCLE COBALT/EMERALD CTA MODULE                                      -->
-  <!-- ======================================================================= -->
-  <div class="module-wrap hide-in-app-mode">
-    <section class="module module-cobalt">
-      <div style="max-width:780px;">
-        <div class="mono" style="font-size:0.72rem; letter-spacing:0.12em; color:var(--mint-vivid); text-transform:uppercase; margin-bottom:14px;">
-          SIAP MENUJU PILOT 3 SPPG JAWA TIMUR (TKT 5&ndash;6)
-        </div>
-        <h2 class="des-h2" style="color:#ffffff; margin-bottom:24px;">
-          Dapur patuh aturan limbah, anak tetap menerima gizi, <span class="serif-italic" style="color:var(--mint-vivid);">limbah kembali bernilai.</span>
-        </h2>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button type="button" class="split-cta" onclick="openReportModal()">
-            <span class="split-cta-label">Cetak Laporan BGN &amp; Bukti TKT-3</span>
-            <span class="split-cta-arrow">&rarr;</span>
-          </button>
-          <button type="button" class="split-cta ghost-variant" onclick="toggleFocusApp(true)">
-            <span class="split-cta-label">Mode Fokus Layar HP</span>
-            <span class="split-cta-arrow">&nearr;</span>
-          </button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- TASA NESTED ROUNDED WHITE FOOTER + BIRKAR LIVE SURABAYA CLOCK           -->
-  <!-- ======================================================================= -->
-  <footer class="nested-footer-outer">
-    <div class="nested-footer-card">
-      <div class="footer-top-grid">
-        <div>
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-            <span class="des-brand-mark">DS</span>
-            <strong style="font-family:var(--font-sans); font-size:1.18rem;">DapurSirkular</strong>
-          </div>
-          <p style="font-size:0.88rem; color:var(--ink-muted); max-width:340px;">
-            Layanan kepatuhan dan pemanfaatan limbah dapur Makan Bergizi Gratis (SPPG) berbasis sensor peringatan dini dan dasbor ketertelusuran.
-          </p>
-        </div>
-
-        <div>
-          <div class="footer-col-lbl">Modul Purwarupa</div>
-          <ul class="footer-col-list">
-            <li><a href="#simulator-live" onclick="switchPhoneTab('home')">Monitoring Sensor IoT</a></li>
-            <li><a href="#simulator-live" onclick="switchPhoneTab('map')">Peta Rute Kawasan</a></li>
-            <li><a href="#simulator-live" onclick="switchPhoneTab('siaga')">Form Inspeksi &amp; APD K3</a></li>
-            <li><a href="#simulator-live" onclick="switchPhoneTab('discover')">Ledger Waste-to-Value</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-lbl">Kompetisi &amp; Mitra</div>
-          <ul class="footer-col-list">
-            <li>Sustainable Industry Hack 2026</li>
-            <li>Track 5: Circular Business</li>
-            <li>STP UPN &ldquo;Veteran&rdquo; Jawa Timur</li>
-            <li>PT Citra Melati Alam Prima</li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-lbl">Tim &ldquo;harus juara!&rdquo;</div>
-          <ul class="footer-col-list">
-            <li><strong>Mahdi Farras Madani</strong></li>
-            <li>S1 Manajemen Bisnis, ITS</li>
-            <li>Koridor Pilot: Surabaya, Sidoarjo, Gresik</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom-row">
-        <span>&copy; 2026 DAPURSIRKULAR &middot; SINERGI DEEPTECH WASTE TO VALUE</span>
-        <span>SURABAYA, ID &middot; WAKTU LOKAL <strong id="live-sby-clock" style="color:var(--ink-black);">--:--:-- WIB</strong></span>
-      </div>
+      <div>UI craft adapted with <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener" style="color:var(--text-secondary);">unslop by Damir Sokolovsky (@heydamir)</a>, CC BY 4.0</div>
     </div>
   </footer>
 
-  <!-- ======================================================================= -->
-  <!-- PRINTABLE A4 REPORT & TKT-3 SENSOR TEST LOG MODAL                       -->
-  <!-- ======================================================================= -->
-  <div id="report-modal" class="modal-overlay" onclick="if(event.target===this) closeReportModal()">
-    <div class="modal-sheet tabular">
-      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--rule-light); flex-wrap:wrap; gap:10px;">
-        <div>
-          <strong style="font-family:var(--font-sans); font-size:1.05rem;">Dokumen Lampiran 1 (TKT-3) &amp; Laporan Kepatuhan BGN</strong>
-          <div style="font-size:0.78rem; color:var(--ink-muted);">Sinkron otomatis dengan pembacaan sensor &amp; inspeksi lapangan pada aplikasi.</div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="split-cta dark-variant" onclick="window.print()">
-            <span class="split-cta-label">Cetak / Simpan PDF A4</span>
-            <span class="split-cta-arrow">&rarr;</span>
-          </button>
-          <button type="button" onclick="closeReportModal()" style="border:1px solid var(--rule-strong); background:#fff; padding:0 14px; height:42px; border-radius:8px; font-family:var(--font-mono); font-size:0.72rem; font-weight:700; cursor:pointer;">TUTUP &times;</button>
-        </div>
-      </div>
-
-      <div style="border-bottom:2px solid var(--ink-black); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-start;">
-        <div>
-          <div class="mono" style="font-size:0.68rem; color:#09926f; font-weight:700;">SISTEM PELAPORAN OTOMATIS DAPURSIRKULAR</div>
-          <h3 style="font-family:var(--font-sans); font-size:1.18rem;">LAPORAN KEPATUHAN SISA PANGAN, SAMPAH &amp; AIR LIMBAH DOMESTIK SPPG</h3>
-          <div style="font-size:0.78rem; color:var(--ink-muted);">Berdasarkan Peraturan BGN Nomor 1 Tahun 2026 &amp; Kepmen LH Nomor 2760 Tahun 2026</div>
-        </div>
-        <span class="pill-status st-ok">TERVERIFIKASI</span>
-      </div>
-
-      <div id="rep-meta" style="display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; background:var(--canvas-stone); padding:12px 16px; border-radius:8px; font-size:0.82rem; margin-bottom:16px;"></div>
-
-      <div class="mono" style="font-size:0.72rem; font-weight:800; text-transform:uppercase;">A. Evaluasi Parameter Baku Mutu Efluen IPAL</div>
-      <table class="report-table">
-        <thead>
-          <tr><th>Parameter</th><th>Ambang Baku Mutu</th><th>Hasil Pantauan / Lab</th><th>Metode</th><th>Status</th></tr>
-        </thead>
-        <tbody id="rep-eff-tbody"></tbody>
-      </table>
-
-      <div class="mono" style="font-size:0.72rem; font-weight:800; text-transform:uppercase;">B. Tabel Log Pengujian Modul Sensor IoT (Bukti Lampiran 1 Proposal)</div>
-      <table class="report-table">
-        <thead>
-          <tr><th>Waktu</th><th>Node ID</th><th>Unit SPPG</th><th>Tebal Lemak</th><th>pH</th><th>Kekeruhan</th><th>Respons Sistem</th></tr>
-        </thead>
-        <tbody id="rep-log-tbody"></tbody>
-      </table>
-
-      <div class="mono" style="font-size:0.72rem; font-weight:800; text-transform:uppercase;">C. Buku Besar Ketertelusuran Waste-to-Value (Maggot &amp; Biofuel)</div>
-      <table class="report-table">
-        <thead>
-          <tr><th>ID Batch</th><th>Waktu</th><th>Unit SPPG</th><th>Sisa Pangan &rarr; Maggot</th><th>Jelantah &rarr; Biofuel</th><th>Nilai Sirkular</th></tr>
-        </thead>
-        <tbody id="rep-batch-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
