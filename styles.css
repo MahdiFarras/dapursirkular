@@ -1274,6 +1274,30 @@ input[type="range"] {
 }
 
 /* PRINT STYLES FOR OFFICIAL BGN A4 REPORT */
+/* Tata letak HP: dasbor satu kolom, tidak melebar keluar layar */
+@media (max-width: 640px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-sidebar,
+  .app-main {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .app-sidebar .sidebar-list {
+    flex-wrap: wrap;
+  }
+  .site-nav .nav-quiet-link,
+  .window-bar .window-dots,
+  .window-bar .window-title:first-of-type,
+  .window-bar .window-dots + .window-title {
+    display: none;
+  }
+  .window-bar .window-title {
+    white-space: nowrap;
+  }
+}
+
 @media print {
   body {
     background: #ffffff;

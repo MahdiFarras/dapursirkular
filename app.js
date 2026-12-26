@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'dapursirkular_unslop_v4';
+const STORAGE_KEY = 'dapursirkular_unslop_v5';
 
 const INITIAL_DATA = {
   activeId: 'SDA-03',
@@ -7,9 +7,9 @@ const INITIAL_DATA = {
     {
       id: 'SDA-03',
       name: 'SPPG Sidoarjo — Waru 03',
-      yayasan: 'Mitra Boga Mandiri Sidoarjo',
-      pic: 'Hj. Ratna Dewi Lestari, S.Gz.',
-      address: 'Jl. Raya Tropodo No. 112, Waru, Sidoarjo',
+      yayasan: 'Mitra Pengelola Contoh A',
+      pic: 'Kepala SPPG Contoh A',
+      address: 'Alamat contoh, Waru, Sidoarjo',
       portions: 3500,
       nodeId: 'DS-IOT-SDA03',
       fatCm: 8.6,
@@ -26,9 +26,9 @@ const INITIAL_DATA = {
     {
       id: 'SBY-01',
       name: 'SPPG Surabaya — Rungkut 01',
-      yayasan: 'Yayasan Gizi Nusantara Sejahtera',
-      pic: 'Drs. H. Bambang Sutrisno',
-      address: 'Jl. Rungkut Madya No. 48, Gunung Anyar, Surabaya',
+      yayasan: 'Mitra Pengelola Contoh B',
+      pic: 'Kepala SPPG Contoh B',
+      address: 'Alamat contoh, Rungkut, Surabaya',
       portions: 3200,
       nodeId: 'DS-IOT-SBY01',
       fatCm: 2.4,
@@ -45,9 +45,9 @@ const INITIAL_DATA = {
     {
       id: 'GSK-02',
       name: 'SPPG Gresik — Kebomas 02',
-      yayasan: 'Yayasan Karya Pangan Gresik',
-      pic: 'Ir. M. Wahyudi Santoso',
-      address: 'Jl. Dr. Wahidin S. No. 89, Kebomas, Gresik',
+      yayasan: 'Mitra Pengelola Contoh C',
+      pic: 'Kepala SPPG Contoh C',
+      address: 'Alamat contoh, Kebomas, Gresik',
       portions: 3000,
       nodeId: 'DS-IOT-GSK02',
       fatCm: 1.4,
@@ -98,7 +98,7 @@ const INITIAL_DATA = {
     {
       time: '2026-12-23 15:45',
       sppg: 'SPPG Gresik — Kebomas 02',
-      crew: 'Rizky Pratama, Hendra Wijaya',
+      crew: 'Petugas Contoh 1, Petugas Contoh 2',
       fatBefore: 8.4,
       fatAfter: 0.8,
       orgKg: 28.0,
@@ -108,7 +108,7 @@ const INITIAL_DATA = {
     {
       time: '2026-12-21 16:05',
       sppg: 'SPPG Surabaya — Rungkut 01',
-      crew: 'Rizky Pratama, Hendra Wijaya',
+      crew: 'Petugas Contoh 1, Petugas Contoh 2',
       fatBefore: 8.3,
       fatAfter: 0.9,
       orgKg: 25.5,
@@ -118,7 +118,7 @@ const INITIAL_DATA = {
     {
       time: '2026-12-19 15:30',
       sppg: 'SPPG Sidoarjo — Waru 03',
-      crew: 'Dimas Aditya, Arif Rahman',
+      crew: 'Petugas Contoh 3, Petugas Contoh 4',
       fatBefore: 7.9,
       fatAfter: 1.0,
       orgKg: 29.0,
@@ -133,9 +133,9 @@ const INITIAL_DATA = {
       sppgId: 'GSK-02',
       sppg: 'SPPG Gresik — Kebomas 02',
       orgKg: 28.0,
-      mitraOrg: 'Sentra Biokonversi Gresik Mandiri',
+      mitraOrg: 'Pembudidaya Maggot Contoh C',
       ucoLtr: 26.5,
-      mitraUco: 'PT Hijau Energi Biofuel Jatim (berizin)',
+      mitraUco: 'Pengumpul Biofuel Contoh 1',
       ucoValue: 185500
     },
     {
@@ -144,9 +144,9 @@ const INITIAL_DATA = {
       sppgId: 'SBY-01',
       sppg: 'SPPG Surabaya — Rungkut 01',
       orgKg: 25.5,
-      mitraOrg: 'Rumah Maggot Rungkut Lestari',
+      mitraOrg: 'Pembudidaya Maggot Contoh B',
       ucoLtr: 22.0,
-      mitraUco: 'PT Hijau Energi Biofuel Jatim (berizin)',
+      mitraUco: 'Pengumpul Biofuel Contoh 1',
       ucoValue: 154000
     },
     {
@@ -155,9 +155,9 @@ const INITIAL_DATA = {
       sppgId: 'SDA-03',
       sppg: 'SPPG Sidoarjo — Waru 03',
       orgKg: 29.0,
-      mitraOrg: 'BSF Agro Sirkular Sidoarjo',
+      mitraOrg: 'Pembudidaya Maggot Contoh A',
       ucoLtr: 25.0,
-      mitraUco: 'Koperasi Bioavtur Nusantara',
+      mitraUco: 'Pengumpul Biofuel Contoh 2',
       ucoValue: 175000
     }
   ]
@@ -1070,9 +1070,9 @@ function handleInspectionSubmit(e) {
     sppgId: k.id,
     sppg: k.name,
     orgKg,
-    mitraOrg: 'BSF Agro Sirkular Koridor Jatim',
+    mitraOrg: 'Pembudidaya Maggot Contoh A',
     ucoLtr,
-    mitraUco: 'PT Hijau Energi Biofuel Jatim (berizin)',
+    mitraUco: 'Pengumpul Biofuel Contoh 1',
     ucoValue: ucoVal
   });
 
@@ -1165,7 +1165,7 @@ function downloadLedgerCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'ketertelusuran-dapursirkular.csv';
+  a.download = 'contoh-ketertelusuran-dapursirkular-data-simulasi.csv';
   a.click();
   URL.revokeObjectURL(url);
   showToast('Berkas CSV ketertelusuran diunduh');
@@ -1248,16 +1248,18 @@ function recalcImpact() {
   const savedIncentive = n * days * 6000000;
   const subTotal = n * 2000000;
   const organicTons = (n * org * 22) / 1000;
-  const ucoLiters = n * 550;
-  const ucoValue = ucoLiters * 7000;
+  // Batas bawah dari wawancara SPPG, batas atas dari pernyataan BGN
+  const ucoLow = n * 350;
+  const ucoHigh = n * 550;
+  const jt = (liters) => ((liters * 7000) / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 });
 
   document.getElementById('co-incentive').textContent = fmtRp(savedIncentive) + ' / bln';
   document.getElementById('co-sub-note').textContent =
-    `Asumsi biaya langganan total ${fmtRp(subTotal)}/bulan (Rp2.000.000 per dapur)`;
+    `Biaya langganan total ${fmtRp(subTotal)}/bulan (Paket Dasar Rp2.000.000 per dapur)`;
   document.getElementById('co-organic').textContent = fmtNum(organicTons, 1) + ' ton / bln';
-  document.getElementById('co-uco').textContent = fmtRp(ucoValue) + ' / bln';
+  document.getElementById('co-uco').textContent = `Rp${jt(ucoLow)}–${jt(ucoHigh)} juta`;
   document.getElementById('co-uco-vol').textContent =
-    `${ucoLiters.toLocaleString('id-ID')} liter/bulan pada harga Rp7.000/liter`;
+    `${ucoLow.toLocaleString('id-ID')}–${ucoHigh.toLocaleString('id-ID')} liter/bulan pada harga Rp7.000/liter`;
 }
 
 function updateClock() {

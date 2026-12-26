@@ -6,8 +6,8 @@ Purwarupa dasbor kepatuhan, simulator sensor peringatan dini, formulir inspeksi 
 
 ## Modul Utama
 1. **Ikhtisar & Sensor Peringatan Dini (IoT 5–12V DC)**
-   - Pemantauan ketebalan lapisan lemak *grease trap* (ambang peringatan dini `8,0 cm`), pH, dan kekeruhan *outlet* IPAL (NTU) pada 3 dapur pilot koridor Surabaya–Sidoarjo–Gresik.
-   - Simulasi skenario uji (*Pasca-kuras*, *Waspada H-2*, *Ambang kritis*) dan perekaman log pengujian sensor untuk dokumentasi purwarupa TKT 3.
+   - Pemantauan ketebalan lapisan lemak *grease trap* (ambang peringatan dini `8,0 cm`), pH, dan kekeruhan *outlet* IPAL (NTU) pada 3 dapur simulasi koridor Surabaya–Sidoarjo–Gresik.
+   - Simulasi skenario uji (*Pasca-kuras*, *Waspada H-2*, *Ambang kritis*) dan perekaman log pengujian sensor untuk dokumentasi purwarupa TKT 2 (data simulasi).
 2. **Inspeksi Lapangan & Keselamatan Kerja (K3)**
    - Formulir pencatatan pengurasan *grease trap* terjadwal di luar jam produksi makanan beserta verifikasi wajib 4 protokol APD K3.
 3. **Ketertelusuran Waste-to-Value**

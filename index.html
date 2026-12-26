@@ -57,7 +57,7 @@
 
       <div class="nav-right">
         <button type="button" class="nav-quiet-link" onclick="replayIntroWithSound()">Putar intro</button>
-        <button type="button" class="nav-quiet-link" onclick="jumpToAppView('laporan')">Laporan BGN</button>
+        <button type="button" class="nav-quiet-link" onclick="jumpToAppView('laporan')">Contoh laporan</button>
         <a href="#purwarupa" class="btn btn-primary btn-sm">Buka dasbor</a>
       </div>
     </div>
@@ -77,7 +77,7 @@
           </p>
           <div class="hero-actions">
             <a href="#purwarupa" class="btn btn-primary">Coba dasbor langsung</a>
-            <button type="button" class="btn btn-secondary" onclick="jumpToAppView('laporan')">Cetak laporan BGN</button>
+            <button type="button" class="btn btn-secondary" onclick="jumpToAppView('laporan')">Lihat contoh laporan</button>
           </div>
         </div>
 
@@ -87,7 +87,7 @@
           <span class="glyph-pin pin-1" id="hero-pin-fat">Lemak 8,6 cm</span>
           <span class="glyph-pin pin-2" id="hero-pin-route">Kuras terjadwal H-2</span>
           <span class="glyph-pin pin-3" id="hero-pin-ph">Outlet pH 6,4</span>
-          <span class="glyph-pin pin-4">Jelantah 550 L/bln</span>
+          <span class="glyph-pin pin-4">Jelantah 350–550 L/bln</span>
         </div>
       </div>
 
@@ -98,6 +98,7 @@
             <span></span><span></span><span></span>
           </div>
           <div class="window-title">DapurSirkular — Dasbor kepatuhan dan ketertelusuran SPPG</div>
+          <span class="tag-quiet tag-warn">Data simulasi</span>
           <div class="window-title" id="live-clock">--:-- WIB</div>
         </div>
 
@@ -109,7 +110,7 @@
                 <img src="assets/logo-mark.png" alt="" width="20" height="20" style="object-fit:contain;" />
                 <span>DapurSirkular</span>
               </span>
-              <span class="mono" style="font-size:12px; color:var(--text-muted);">TKT 3</span>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">TKT 2</span>
             </div>
 
             <div class="sidebar-search">
@@ -146,7 +147,7 @@
               </button>
             </div>
 
-            <div class="sidebar-group-label">Dapur pilot</div>
+            <div class="sidebar-group-label">Dapur simulasi</div>
             <div class="sidebar-list" id="sidebar-kitchen-list"></div>
 
             <div class="sidebar-footer">
@@ -247,7 +248,7 @@
                 <div class="card-head">
                   <div>
                     <div class="card-title">Log pembacaan modul sensor</div>
-                    <div class="card-meta">Dokumentasi pengujian komponen peringatan dini skala purwarupa</div>
+                    <div class="card-meta">Data simulasi untuk demonstrasi, bukan hasil pengukuran di dapur</div>
                   </div>
                 </div>
                 <div class="clean-table-wrap">
@@ -287,7 +288,7 @@
                     </div>
                     <div class="field">
                       <label for="fi-crew">Personel lapangan (minimal 2 orang)</label>
-                      <input type="text" id="fi-crew" class="input-box" value="Rizky Pratama, Hendra Wijaya" required />
+                      <input type="text" id="fi-crew" class="input-box" value="Petugas Contoh 1, Petugas Contoh 2" required />
                     </div>
                     <div class="field">
                       <label for="fi-ipal">Kondisi 5 titik bak IPAL</label>
@@ -393,7 +394,7 @@
                 <div class="card-head">
                   <div>
                     <div class="card-title">Buku besar asal-usul bahan (chain of custody)</div>
-                    <div class="card-meta">Catatan waktu, dapur asal, dan penyalur hilir per pengiriman</div>
+                    <div class="card-meta">Catatan waktu, dapur asal, dan penyalur hilir per pengiriman (data simulasi)</div>
                   </div>
                 </div>
                 <div class="clean-table-wrap">
@@ -429,11 +430,11 @@
                   <div style="display:flex; align-items:center; gap:14px;">
                     <img src="assets/logo-mark.png" alt="DapurSirkular" width="36" height="36" style="object-fit:contain; flex-shrink:0;" />
                     <div>
-                      <div class="card-meta" style="margin-bottom:4px;">Dokumen pelaporan berkala SPPG kepada Pemerintah Daerah dan Badan Gizi Nasional</div>
+                      <div class="card-meta" style="margin-bottom:4px;">Contoh keluaran purwarupa. Seluruh nama, angka, dan mitra di halaman ini adalah data simulasi</div>
                       <h3 style="font-size:20px; font-weight:500;">Laporan pengelolaan sisa pangan, sampah, dan air limbah domestik</h3>
                     </div>
                   </div>
-                  <span class="tag-quiet tag-ok" id="rep-badge">Terverifikasi sistem</span>
+                  <span class="tag-quiet tag-warn" id="rep-badge">Contoh laporan · data simulasi</span>
                 </div>
 
                 <div id="rep-identity-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px 24px; padding:16px; background:var(--bg-deep); border-radius:var(--r-control); margin-bottom:24px; font-size:13px;"></div>
@@ -539,7 +540,7 @@
           <h2 class="section-heading">Nilai ekonomi dari limbah dapur yang terkelola</h2>
         </div>
         <p class="section-prose">
-          Layanan dipasang pada grease trap dan IPAL yang sudah ada tanpa biaya pembangunan baru (Rp18–70 juta). Perhitungan memakai dasar 22 hari operasi per bulan, pernyataan BGN 550 liter jelantah per SPPG per bulan pada harga Rp7.000 per liter, dan asumsi langganan Rp2.000.000 per bulan.
+          Layanan dipasang pada grease trap dan IPAL yang sudah ada tanpa biaya pembangunan baru (Rp18–70 juta). Perhitungan memakai dasar 22 hari operasi per bulan, jelantah 350–550 liter per SPPG per bulan (batas bawah dari wawancara 20 pemilik dan pengelola SPPG, batas atas dari pernyataan BGN) pada harga Rp7.000 per liter, dan langganan Paket Dasar Rp2.000.000 per bulan.
         </p>
       </div>
 
@@ -574,7 +575,7 @@
           <div class="calc-stat wide">
             <div class="stat-label">Insentif operasional SPPG yang terlindungi</div>
             <div class="stat-figure" id="co-incentive">Rp600.000.000 / bln</div>
-            <div class="stat-change" id="co-sub-note">Asumsi biaya langganan total Rp200.000.000/bulan (Rp2.000.000 per dapur)</div>
+            <div class="stat-change" id="co-sub-note">Biaya langganan total Rp200.000.000/bulan (Paket Dasar Rp2.000.000 per dapur)</div>
           </div>
 
           <div class="calc-stat">
@@ -585,8 +586,8 @@
 
           <div class="calc-stat">
             <div class="stat-label">Potensi nilai minyak jelantah</div>
-            <div class="stat-figure" id="co-uco">Rp385.000.000 / bln</div>
-            <div class="stat-change" id="co-uco-vol">55.000 liter/bulan pada harga Rp7.000/liter</div>
+            <div class="stat-figure" id="co-uco">Rp245–385 juta</div>
+            <div class="stat-change" id="co-uco-vol">35.000–55.000 liter/bulan pada harga Rp7.000/liter</div>
           </div>
         </div>
       </div>
@@ -672,7 +673,7 @@
           <h2 class="section-heading">Business Model Canvas</h2>
         </div>
         <p class="section-prose">
-          Dimulai dari pilot di 3 SPPG Jawa Timur pada Bulan 3–4 pendampingan menuju perluasan ke 30 dapur di Surabaya Raya serta segmen hotel, restoran, katering, rumah sakit, dan pesantren.
+          Dimulai dari pilot tanpa biaya langganan di 3 SPPG koridor Waru–Sedati, Sidoarjo, menuju perluasan ke 30 dapur di Surabaya Raya serta segmen hotel, restoran, katering, rumah sakit, dan pesantren.
         </p>
       </div>
 
@@ -682,14 +683,15 @@
           <ul class="bmc-list">
             <li>Mitra pengelola SPPG dan Satgas MBG daerah</li>
             <li>Pembudidaya maggot dan pengumpul jelantah berizin</li>
-            <li>Laboratorium uji, PT Citra Melati Alam Prima, Inkubator STP UPNVJT</li>
+            <li>Jasa sedot berizin dan laboratorium uji</li>
+            <li>PT Citra Melati Alam Prima (sasaran) dan STP UPNVJT</li>
           </ul>
         </div>
 
         <div class="bmc-cell bmc-ka">
           <div class="bmc-title">Key activities</div>
           <ul class="bmc-list">
-            <li>Perawatan grease trap dan IPAL terjadwal</li>
+            <li>Perawatan grease trap, pipa saluran, dan IPAL terjadwal</li>
             <li>Pengangkutan dan penyaluran sisa pangan, jelantah, lemak</li>
             <li>Pemantauan sensor dan pelaporan kepatuhan</li>
           </ul>
@@ -698,7 +700,7 @@
         <div class="bmc-cell bmc-kr">
           <div class="bmc-title">Key resources</div>
           <ul class="bmc-list">
-            <li>Tim operasi lapangan ber-APD K3 dan armada angkut</li>
+            <li>Tim lapangan ber-APD K3 dan mitra jasa sedot</li>
             <li>Modul sensor 5–12V DC dan dasbor ketertelusuran</li>
             <li>Jaringan pengolah limbah mitra</li>
           </ul>
@@ -716,7 +718,8 @@
         <div class="bmc-cell bmc-cr">
           <div class="bmc-title">Customer relationships</div>
           <ul class="bmc-list">
-            <li>Kontrak langganan bulanan dengan kunjungan terjadwal</li>
+            <li>Kontrak langganan bulanan dengan kunjungan terjadwal dan respons darurat</li>
+            <li>Kuras ulang dan pendampingan bila uji laboratorium gagal</li>
             <li>Dasbor dan laporan berkala untuk mitra dan kepala SPPG</li>
           </ul>
         </div>
@@ -733,7 +736,7 @@
         <div class="bmc-cell bmc-cs">
           <div class="bmc-title">Customer segments</div>
           <ul class="bmc-list">
-            <li>Segmen utama: mitra pengelola SPPG di Surabaya, Sidoarjo, Gresik</li>
+            <li>Segmen utama: mitra pengelola SPPG di Sidoarjo, lalu Surabaya dan Gresik</li>
             <li>Segmen sekunder: dapur hotel, restoran, katering, rumah sakit, pesantren</li>
           </ul>
         </div>
@@ -741,18 +744,19 @@
         <div class="bmc-cell bmc-cost">
           <div class="bmc-title">Cost structure</div>
           <ul class="bmc-list">
-            <li>Tenaga lapangan dan transportasi rute bersama [menunggu survei pilot]</li>
-            <li>Perakitan sensor, server dasbor, dan uji laboratorium triwulan [menunggu survei pilot]</li>
-            <li>Operasional tim, perizinan pengumpul mitra, dan konsultasi Sentra HKI STP</li>
+            <li>Biaya langsung sekitar Rp1,25 juta per dapur per bulan: kuras Rp1 juta, sensor dan data Rp0,15 juta, uji laboratorium Rp0,1 juta</li>
+            <li>Biaya tetap sekitar Rp10 juta per bulan: koordinator lapangan, server, administrasi</li>
+            <li>Estimasi titik impas sekitar 14 dapur; seluruh angka asumsi yang dikoreksi saat pilot</li>
           </ul>
         </div>
 
         <div class="bmc-cell bmc-rev">
           <div class="bmc-title">Revenue streams</div>
           <ul class="bmc-list">
-            <li>Langganan layanan dengan asumsi Rp2.000.000 per dapur per bulan (100 dapur = Rp2,4 miliar/tahun; potensi Jawa Timur ~Rp96 miliar/tahun)</li>
-            <li>Bagi hasil penjualan jelantah, lemak, dan maggot [proporsi divalidasi saat wawancara mitra]</li>
-            <li>Biaya pemasangan awal dan paket uji efluen tambahan</li>
+            <li>Paket Dasar Rp2 juta per dapur per bulan (100 dapur = Rp2,4 miliar/tahun; potensi Jawa Timur ~Rp96 miliar/tahun)</li>
+            <li>Paket Terima Beres Rp2,5 juta, termasuk uji laboratorium triwulan</li>
+            <li>Bagi hasil jelantah, lemak, dan maggot, dengan opsi potong tagihan langganan</li>
+            <li>Biaya pemasangan awal satu kali, disebut di muka</li>
           </ul>
         </div>
       </div>
