@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DapurSirkular — Layanan kepatuhan dan pemanfaatan limbah SPPG</title>
   <meta name="description" content="Layanan langganan perawatan grease trap, pemantauan sensor air limbah, penyaluran sisa pangan serta jelantah, dan laporan kepatuhan Peraturan BGN No. 1/2026 untuk dapur Makan Bergizi Gratis." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -12,16 +13,37 @@
 </head>
 <body>
 
+  <!-- NETFLIX-STYLE LOGO & PRISMATIC SPECTRUM INTRO -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Animasi pembuka DapurSirkular">
+    <canvas id="intro-spectrum-canvas"></canvas>
+
+    <div id="intro-stage" class="intro-stage">
+      <div class="intro-mark-wrap">
+        <img id="intro-mark" class="intro-mark-img" src="assets/logo-mark.png" alt="Logo DapurSirkular" width="184" height="184" />
+      </div>
+      <img id="intro-wordmark" class="intro-wordmark-img" src="assets/logo-wordmark-light.png" alt="DapurSirkular" width="248" height="36" />
+    </div>
+
+    <div class="intro-controls">
+      <button type="button" id="intro-sound-btn" class="intro-ctrl-btn" onclick="replayIntroWithSound()" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span>Putar dengan SFX</span>
+      </button>
+      <button type="button" class="intro-ctrl-btn" onclick="skipIntro()">
+        <span>Lewati</span>
+      </button>
+    </div>
+  </div>
+
   <!-- QUIET TOP NAVIGATION -->
   <header class="site-nav">
     <div class="site-nav-inner">
       <a href="#top" class="brand-link">
-        <svg class="brand-glyph" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="3" width="14" height="12" rx="2.5" />
-          <line x1="2" y1="8" x2="16" y2="8" />
-          <line x1="7" y1="8" x2="7" y2="13" />
-          <line x1="11" y1="5" x2="11" y2="11" />
-        </svg>
+        <img class="brand-logo-img" src="assets/logo-mark.png" alt="DapurSirkular" width="26" height="26" />
         <span class="brand-wordmark">DapurSirkular</span>
       </a>
 
@@ -34,6 +56,7 @@
       </nav>
 
       <div class="nav-right">
+        <button type="button" class="nav-quiet-link" onclick="replayIntroWithSound()">Putar intro</button>
         <button type="button" class="nav-quiet-link" onclick="jumpToAppView('laporan')">Laporan BGN</button>
         <a href="#purwarupa" class="btn btn-primary btn-sm">Buka dasbor</a>
       </div>
@@ -82,7 +105,10 @@
           <!-- 256px SIDEBAR -->
           <aside class="app-sidebar">
             <div class="sidebar-brand">
-              <span style="font-size:15px; font-weight:500;">DapurSirkular</span>
+              <span style="display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500;">
+                <img src="assets/logo-mark.png" alt="" width="20" height="20" style="object-fit:contain;" />
+                <span>DapurSirkular</span>
+              </span>
               <span class="mono" style="font-size:12px; color:var(--text-muted);">TKT 3</span>
             </div>
 
@@ -400,9 +426,12 @@
 
               <div class="data-card tabular">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--border-strong); flex-wrap:wrap;">
-                  <div>
-                    <div class="card-meta" style="margin-bottom:4px;">Dokumen pelaporan berkala SPPG kepada Pemerintah Daerah dan Badan Gizi Nasional</div>
-                    <h3 style="font-size:20px; font-weight:500;">Laporan pengelolaan sisa pangan, sampah, dan air limbah domestik</h3>
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <img src="assets/logo-mark.png" alt="DapurSirkular" width="36" height="36" style="object-fit:contain; flex-shrink:0;" />
+                    <div>
+                      <div class="card-meta" style="margin-bottom:4px;">Dokumen pelaporan berkala SPPG kepada Pemerintah Daerah dan Badan Gizi Nasional</div>
+                      <h3 style="font-size:20px; font-weight:500;">Laporan pengelolaan sisa pangan, sampah, dan air limbah domestik</h3>
+                    </div>
                   </div>
                   <span class="tag-quiet tag-ok" id="rep-badge">Terverifikasi sistem</span>
                 </div>

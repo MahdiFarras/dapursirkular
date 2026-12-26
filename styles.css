@@ -109,10 +109,11 @@ input,
   color: var(--text-primary);
 }
 
-.brand-glyph {
-  width: 18px;
-  height: 18px;
-  color: var(--text-primary);
+.brand-logo-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -1110,6 +1111,105 @@ input[type="range"] {
   color: var(--text-primary);
 }
 
+/* ================= NETFLIX-STYLE PRISMATIC SPECTRUM INTRO OVERLAY ================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #050706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms var(--ease), visibility 420ms var(--ease);
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro-spectrum-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  will-change: transform, opacity, filter;
+  transform-origin: 50% 44%;
+}
+
+.intro-mark-wrap {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-mark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  will-change: transform, opacity, clip-path, filter;
+}
+
+.intro-wordmark-img {
+  width: 248px;
+  height: auto;
+  display: block;
+  will-change: transform, opacity;
+}
+
+.intro-controls {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-ctrl-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-control);
+  background-color: rgba(28, 26, 24, 0.78);
+  border: 1px solid rgba(239, 233, 222, 0.14);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.intro-ctrl-btn:hover {
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
 /* TOAST */
 .toast {
   position: fixed;
@@ -1185,6 +1285,7 @@ input[type="range"] {
     color: #111111;
   }
   .site-nav,
+  .intro-overlay,
   .hero-split,
   .window-bar,
   .app-sidebar,

@@ -165,6 +165,400 @@ const INITIAL_DATA = {
 
 let state = loadState();
 
+/* ================= NETFLIX-STYLE PRISMATIC INTRO & CUSTOM WEB AUDIO SFX ================= */
+let introAnimId = null;
+let introAudioCtx = null;
+let introMasterGain = null;
+
+function synthesizeIntroSfx() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    if (!introAudioCtx) {
+      introAudioCtx = new AudioCtx();
+    }
+    if (introAudioCtx.state === 'suspended') {
+      introAudioCtx.resume();
+    }
+    if (introAudioCtx.state !== 'running') {
+      return false;
+    }
+
+    // Stop previous SFX gain cleanly if replaying
+    if (introMasterGain) {
+      try {
+        introMasterGain.gain.cancelScheduledValues(introAudioCtx.currentTime);
+        introMasterGain.gain.setValueAtTime(0.0001, introAudioCtx.currentTime);
+      } catch (_) {}
+    }
+
+    const ctx = introAudioCtx;
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.82, now);
+    master.connect(ctx.destination);
+    introMasterGain = master;
+
+    // Procedural stereo hall impulse response for cinematic tail
+    const irLen = Math.floor(ctx.sampleRate * 1.7);
+    const irBuf = ctx.createBuffer(2, irLen, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = irBuf.getChannelData(ch);
+      for (let i = 0; i < irLen; i++) {
+        const decay = Math.pow(1 - i / irLen, 2.8);
+        data[i] = (Math.random() * 2 - 1) * decay * 0.35;
+      }
+    }
+    const convolver = ctx.createConvolver();
+    convolver.buffer = irBuf;
+    const wetGain = ctx.createGain();
+    wetGain.gain.setValueAtTime(0.38, now);
+    convolver.connect(wetGain);
+    wetGain.connect(master);
+
+    // Helper: Double cinematic percussive sub-anvil strike ("DUM - DUM")
+    const triggerImpact = (offset, startFreq, endFreq, peakGain, bodyFreq) => {
+      const t0 = now + offset;
+
+      // Sub-bass punch
+      const sub = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(startFreq, t0);
+      sub.frequency.exponentialRampToValueAtTime(endFreq, t0 + 0.22);
+      subGain.gain.setValueAtTime(0.0001, t0);
+      subGain.gain.linearRampToValueAtTime(peakGain, t0 + 0.012);
+      subGain.gain.exponentialRampToValueAtTime(0.0008, t0 + 1.05);
+      sub.connect(subGain);
+      subGain.connect(master);
+      sub.start(t0);
+      sub.stop(t0 + 1.1);
+
+      // Warm resonant body
+      const body = ctx.createOscillator();
+      const bodyFilter = ctx.createBiquadFilter();
+      const bodyGain = ctx.createGain();
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(bodyFreq, t0);
+      body.frequency.exponentialRampToValueAtTime(bodyFreq * 0.72, t0 + 0.35);
+      bodyFilter.type = 'lowpass';
+      bodyFilter.frequency.setValueAtTime(420, t0);
+      bodyFilter.frequency.exponentialRampToValueAtTime(110, t0 + 0.5);
+      bodyGain.gain.setValueAtTime(0.0001, t0);
+      bodyGain.gain.linearRampToValueAtTime(peakGain * 0.55, t0 + 0.008);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.75);
+      body.connect(bodyFilter);
+      bodyFilter.connect(bodyGain);
+      bodyGain.connect(master);
+      bodyGain.connect(convolver);
+      body.start(t0);
+      body.stop(t0 + 0.8);
+    };
+
+    // Beat 1 & Beat 2: Signature double strike
+    triggerImpact(0.08, 124, 43.65, 0.72, 130.81);
+    triggerImpact(0.26, 156, 65.41, 0.92, 196.0);
+
+    // Beat 3 (+0.66s): Crystalline cyan water-droplet chime
+    const dropT = now + 0.66;
+    const dropOsc = ctx.createOscillator();
+    const dropGain = ctx.createGain();
+    dropOsc.type = 'sine';
+    dropOsc.frequency.setValueAtTime(987.77, dropT);
+    dropOsc.frequency.exponentialRampToValueAtTime(1318.51, dropT + 0.09);
+    dropGain.gain.setValueAtTime(0.0001, dropT);
+    dropGain.gain.linearRampToValueAtTime(0.16, dropT + 0.01);
+    dropGain.gain.exponentialRampToValueAtTime(0.0005, dropT + 0.65);
+    dropOsc.connect(dropGain);
+    dropGain.connect(master);
+    dropGain.connect(convolver);
+    dropOsc.start(dropT);
+    dropOsc.stop(dropT + 0.7);
+
+    // Beat 4 (+1.52s - 3.45s): Prismatic Cmaj9 chord blossom + spectrum air whoosh
+    const chordT = now + 1.52;
+    const chordFreqs = [130.81, 196.0, 293.66, 329.63, 493.88];
+    chordFreqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = idx < 2 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(f, chordT);
+      osc.detune.setValueAtTime((idx - 2) * 4, chordT);
+      g.gain.setValueAtTime(0.0001, chordT);
+      g.gain.exponentialRampToValueAtTime(0.075, chordT + 0.62);
+      g.gain.exponentialRampToValueAtTime(0.0004, chordT + 1.95);
+      osc.connect(g);
+      g.connect(master);
+      g.connect(convolver);
+      osc.start(chordT);
+      osc.stop(chordT + 2.0);
+    });
+
+    // Filtered noise whoosh as vertical spectrum threads rush past camera
+    const noiseDur = 1.85;
+    const noiseSamples = Math.floor(ctx.sampleRate * noiseDur);
+    const noiseBuf = ctx.createBuffer(1, noiseSamples, ctx.sampleRate);
+    const nData = noiseBuf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < noiseSamples; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      nData[i] = (b0 + b1 + b2 + white * 0.018) * 0.5;
+    }
+    const noiseSrc = ctx.createBufferSource();
+    noiseSrc.buffer = noiseBuf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.setValueAtTime(1.4, chordT + 0.15);
+    bp.frequency.setValueAtTime(180, chordT + 0.15);
+    bp.frequency.exponentialRampToValueAtTime(2400, chordT + 0.95);
+    bp.frequency.exponentialRampToValueAtTime(480, chordT + 1.85);
+
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.0001, chordT + 0.15);
+    nGain.gain.linearRampToValueAtTime(0.28, chordT + 0.92);
+    nGain.gain.exponentialRampToValueAtTime(0.0005, chordT + 1.85);
+
+    noiseSrc.connect(bp);
+    bp.connect(nGain);
+    nGain.connect(master);
+    noiseSrc.start(chordT + 0.15);
+    noiseSrc.stop(chordT + 1.95);
+
+    return true;
+  } catch (err) {
+    console.warn('Web Audio SFX unavailable:', err);
+    return false;
+  }
+}
+
+function playNetflixIntro(forceAudio = false) {
+  const overlay = document.getElementById('intro-overlay');
+  const canvas = document.getElementById('intro-spectrum-canvas');
+  const stage = document.getElementById('intro-stage');
+  const mark = document.getElementById('intro-mark');
+  const wordmark = document.getElementById('intro-wordmark');
+  const soundBtn = document.getElementById('intro-sound-btn');
+  if (!overlay || !canvas || !stage || !mark || !wordmark) return;
+
+  if (introAnimId) {
+    cancelAnimationFrame(introAnimId);
+    introAnimId = null;
+  }
+
+  overlay.classList.remove('is-hidden');
+  overlay.style.opacity = '1';
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const resizeCanvas = () => {
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+  };
+  resizeCanvas();
+  const ctx = canvas.getContext('2d');
+
+  // Attempt custom Web Audio SFX
+  const audioStarted = synthesizeIntroSfx();
+  if (soundBtn) {
+    soundBtn.style.display = audioStarted ? 'none' : 'inline-flex';
+  }
+  if (forceAudio && !audioStarted && introAudioCtx) {
+    introAudioCtx.resume().then(() => {
+      synthesizeIntroSfx();
+      if (soundBtn) soundBtn.style.display = 'none';
+    });
+  }
+
+  // Build 92 prismatic vertical spectrum ribbons from DapurSirkular's exact logo palette
+  const palette = [
+    '#074836',
+    '#0b6b50',
+    '#0e8f68',
+    '#22b58b',
+    '#3bd2a6',
+    '#00b7d4',
+    '#29c5e8',
+    '#1fa2e1',
+    '#1374ba',
+    '#efe9de',
+    '#d99b43'
+  ];
+
+  const ribbons = [];
+  const count = 92;
+  for (let i = 0; i < count; i++) {
+    // Distribute across world X (-1.8 to +1.8), denser near center slit so they fan outward cleanly
+    const norm = (i / (count - 1)) * 2 - 1;
+    const sign = norm < 0 ? -1 : 1;
+    const worldX = sign * (0.018 + Math.pow(Math.abs(norm), 1.45) * 1.65) + (Math.random() - 0.5) * 0.03;
+    // Left side leans emerald/forest, center leans cyan/white, right side leans aqua/cerulean
+    let colorIdx;
+    if (Math.random() > 0.91) {
+      colorIdx = Math.random() > 0.45 ? 9 : 10;
+    } else if (worldX < -0.15) {
+      colorIdx = Math.floor(Math.random() * 5);
+    } else if (worldX > 0.15) {
+      colorIdx = 4 + Math.floor(Math.random() * 5);
+    } else {
+      colorIdx = 3 + Math.floor(Math.random() * 4);
+    }
+
+    ribbons.push({
+      worldX,
+      zOffset: Math.random() * 0.55,
+      baseWidth: 2.5 + Math.random() * 14,
+      color: palette[colorIdx],
+      alpha: 0.35 + Math.random() * 0.55,
+      vScale: 0.72 + Math.random() * 0.28
+    });
+  }
+
+  const totalMs = 3900;
+  const startTs = performance.now();
+
+  const frame = (now) => {
+    const elapsed = now - startTs;
+    const t = Math.min(1, elapsed / totalMs);
+
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle volumetric logo glow during Phase 1 & 2 (0 - 2200ms)
+    if (elapsed < 2350) {
+      const glowAlpha = elapsed < 1550
+        ? Math.min(1, elapsed / 700) * 0.22
+        : Math.max(0, 1 - (elapsed - 1550) / 800) * 0.22;
+      const rad = ctx.createRadialGradient(w * 0.5, h * 0.46, 12, w * 0.5, h * 0.46, 260);
+      rad.addColorStop(0, `rgba(0, 183, 212, ${glowAlpha.toFixed(3)})`);
+      rad.addColorStop(0.5, `rgba(14, 143, 104, ${(glowAlpha * 0.65).toFixed(3)})`);
+      rad.addColorStop(1, 'rgba(5, 7, 6, 0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Phase 1: Logo unfurl (0 - 1550ms) & Phase 2: Camera dive into emblem (1550 - 2520ms)
+    if (elapsed < 2520) {
+      const unfurlP = Math.min(1, elapsed / 880);
+      const easeOut = 1 - Math.pow(1 - unfurlP, 3);
+      const irisPct = (12 + easeOut * 108).toFixed(1);
+      mark.style.clipPath = `circle(${irisPct}% at 50% 62%)`;
+
+      if (elapsed < 1550) {
+        const settleScale = 0.86 + easeOut * 0.14;
+        stage.style.transform = `scale(${settleScale.toFixed(4)})`;
+        mark.style.opacity = Math.min(1, elapsed / 320).toFixed(3);
+      } else {
+        // Exponential Netflix camera push straight into the S-channel of the emblem
+        const zp = Math.min(1, (elapsed - 1550) / 970);
+        const zoomScale = 1 + Math.pow(zp, 3.35) * 28;
+        stage.style.transform = `scale(${zoomScale.toFixed(3)})`;
+        const markFade = zp < 0.52 ? 1 : Math.max(0, 1 - (zp - 0.52) / 0.48);
+        mark.style.opacity = markFade.toFixed(3);
+      }
+
+      // Wordmark entrance (340ms - 950ms) & clean exit before zoom (1450ms - 1740ms)
+      let wmAlpha = 0;
+      let wmY = 10;
+      if (elapsed >= 340 && elapsed < 1450) {
+        const wp = Math.min(1, (elapsed - 340) / 560);
+        const we = 1 - Math.pow(1 - wp, 3);
+        wmAlpha = we;
+        wmY = (1 - we) * 10;
+      } else if (elapsed >= 1450 && elapsed < 1760) {
+        wmAlpha = Math.max(0, 1 - (elapsed - 1450) / 310);
+        wmY = 0;
+      }
+      wordmark.style.opacity = wmAlpha.toFixed(3);
+      wordmark.style.transform = `translateY(${wmY.toFixed(1)}px)`;
+    } else {
+      mark.style.opacity = '0';
+      wordmark.style.opacity = '0';
+    }
+
+    // Phase 3: Iconic Prismatic Vertical Spectrum Ribbons (1750ms - 3750ms)
+    if (elapsed > 1750) {
+      const sp = Math.min(1, (elapsed - 1750) / 1950);
+      const envIn = Math.min(1, (elapsed - 1750) / 340);
+      const envOut = elapsed > 3250 ? Math.max(0, 1 - (elapsed - 3250) / 600) : 1;
+      const masterBeamAlpha = envIn * envOut;
+
+      ctx.globalCompositeOperation = 'lighter';
+      const cx = w * 0.5;
+      const focal = w * 0.44;
+      // Camera rushes forward decreasing Z
+      const camZ = 1.45 - Math.pow(sp, 1.55) * 1.38;
+
+      for (let i = 0; i < ribbons.length; i++) {
+        const r = ribbons[i];
+        const z = Math.max(0.025, camZ + r.zOffset * (1 - sp * 0.72));
+        const sx = cx + (r.worldX / z) * focal;
+        const sw = Math.min(w * 0.22, (r.baseWidth / z) * 0.75);
+
+        if (sx + sw < -40 || sx - sw > w + 40) continue;
+
+        // Vertical beam with soft top/bottom fade
+        const bh = h * (r.vScale + sp * (1 - r.vScale));
+        const by = (h - bh) * 0.5;
+        const grad = ctx.createLinearGradient(sx - sw * 0.5, 0, sx + sw * 0.5, 0);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(0.5, r.color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+        ctx.globalAlpha = Math.min(1, r.alpha * masterBeamAlpha);
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - sw * 0.5, by, sw, bh);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // Phase 4: Dissolve overlay cleanly to reveal live website (3350ms - 3900ms)
+    if (elapsed > 3350) {
+      const fadeOut = Math.max(0, 1 - (elapsed - 3350) / 550);
+      overlay.style.opacity = fadeOut.toFixed(3);
+    }
+
+    ctx.restore();
+
+    if (t < 1) {
+      introAnimId = requestAnimationFrame(frame);
+    } else {
+      skipIntro();
+    }
+  };
+
+  introAnimId = requestAnimationFrame(frame);
+}
+
+function replayIntroWithSound() {
+  playNetflixIntro(true);
+}
+
+function skipIntro() {
+  if (introAnimId) {
+    cancelAnimationFrame(introAnimId);
+    introAnimId = null;
+  }
+  if (introMasterGain && introAudioCtx) {
+    try {
+      const t = introAudioCtx.currentTime;
+      introMasterGain.gain.cancelScheduledValues(t);
+      introMasterGain.gain.setValueAtTime(introMasterGain.gain.value, t);
+      introMasterGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    } catch (_) {}
+  }
+  const overlay = document.getElementById('intro-overlay');
+  if (overlay) {
+    overlay.style.opacity = '0';
+    overlay.classList.add('is-hidden');
+  }
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -902,11 +1296,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      skipIntro();
+    }
     if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
       e.preventDefault();
       document.getElementById('global-search')?.focus();
     }
   });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playNetflixIntro(false);
+  } else {
+    skipIntro();
+  }
 
   initHeroGlyphScene();
   renderAll();
