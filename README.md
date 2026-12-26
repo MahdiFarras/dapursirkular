@@ -24,5 +24,4 @@ python -m http.server 8088
 Lalu buka `http://localhost:8088`.
 
 ---
-**Tim harus juara** — Ketua Tim: Mahdi Farras Madani (S1 Manajemen Bisnis, Institut Teknologi Sepuluh Nopember)  
-UI craft adapted with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (`@heydamir`), CC BY 4.0.
+**Tim harusjuara!** · Sustainable Industry Hack 2026 (STP UPN "Veteran" Jawa Timur)

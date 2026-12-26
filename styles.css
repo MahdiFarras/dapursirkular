@@ -1,8 +1,3 @@
-/*
- * DapurSirkular — Designed following the 9-pass workflow of unslop
- * unslop methodology by Damir Sokolovsky (@heydamir, https://github.com/heydamir/unslop), CC BY 4.0
- */
-
 :root {
   /* Pass 2: Dark Warm Neutral Ramp (from unslop tokens.md) */
   --bg-deep: #12110f;
